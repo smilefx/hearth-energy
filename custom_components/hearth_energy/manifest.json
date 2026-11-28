@@ -1,0 +1,15 @@
+{
+  "domain": "hearth_energy",
+  "name": "Hearth Energy",
+  "after_dependencies": ["recorder"],
+  "codeowners": ["@smilefx"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "recorder", "websocket_api"],
+  "documentation": "https://github.com/smilefx/hearth-energy",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/smilefx/hearth-energy/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

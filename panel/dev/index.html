@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hearth Energy preview</title>
+<style>
+  html,body{margin:0;background:#f4f4f1}
+  body.dark{background:#111113}
+  ha-menu-button{display:none}
+</style>
+</head>
+<body>
+<script>
+  // Mock of the bits of `hass` the panel uses. Synthetic data from the dev server.
+  const params = new URLSearchParams(location.search);
+  const dark = params.get("dark") === "1";
+  if (dark) document.body.classList.add("dark");
+  const lang = params.get("lang") || "de";
+  const listeners = new Set();
+  async function ws(msg) {
+    const r = await fetch("/ws", { method: "POST", body: JSON.stringify(msg) }).then((r) => r.json());
+    if (!r.ok) throw { message: r.error };
+    return r.result;
+  }
+  async function push() { const p = await ws({ type: "hearth_energy/data" }); listeners.forEach((cb) => cb(p)); }
+  const st = (id, name, state, unit, dc, sc) => ({ entity_id: id, state: String(state), attributes: { friendly_name: name, unit_of_measurement: unit, device_class: dc, state_class: sc } });
+  const states = {};
+  for (const s of [
+    st("sensor.washer_energy", "Waschmaschine Energie", 312.4, "kWh", "energy", "total_increasing"),
+    st("sensor.fridge_energy", "Kühlschrank Energie", 188.2, "kWh", "energy", "total_increasing"),
+    st("sensor.office_pc_energy", "Büro PC Energie", 902.7, "kWh", "energy", "total_increasing"),
+    st("sensor.dryer_energy", "Trockner Energie", 211.0, "kWh", "energy", "total_increasing"),
+    st("sensor.tv_energy", "Fernseher Energie", 64.9, "kWh", "energy", "total_increasing"),
+    st("sensor.outdoor_temperature", "Außentemperatur", 6.4, "°C", "temperature", "measurement"),
+    st("sensor.office_temperature", "Büro Temperatur", 21.2, "°C", "temperature", "measurement"),
+  ]) states[s.entity_id] = s;
+  const hass = {
+    language: lang, locale: { language: lang }, themes: { darkMode: dark }, config: { currency: "EUR" }, user: { is_admin: true },
+    states,
+    areas: { keller: { area_id: "keller", name: "Waschkeller" }, kueche: { area_id: "kueche", name: "Küche" }, buero: { area_id: "buero", name: "Büro" } },
+    entities: { "sensor.washer_energy": { area_id: "keller" }, "sensor.fridge_energy": { area_id: "kueche" }, "sensor.office_pc_energy": { area_id: "buero" }, "sensor.dryer_energy": { area_id: "keller" } },
+    devices: {},
+    callWS: async (msg) => { const r = await ws(msg); setTimeout(push, 50); return r; },
+    connection: { subscribeMessage: async (cb) => { listeners.add(cb); push(); return () => listeners.delete(cb); } },
+  };
+</script>
+<script src="/hearth_energy_static/hearth-energy-panel.js"></script>
+<script>
+  const el = document.createElement("hearth-energy-panel");
+  el.panel = { url_path: "hearth-energy" };
+  el.narrow = innerWidth < 870;
+  document.body.appendChild(el);
+  el.hass = hass;
+</script>
+</body>
+</html>

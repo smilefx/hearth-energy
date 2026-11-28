@@ -1,0 +1,23 @@
+{
+  "entity": {
+    "sensor": {
+      "reading": { "default": "mdi:counter" },
+      "last_reading": { "default": "mdi:calendar-check" },
+      "consumption_period": { "default": "mdi:chart-bar" },
+      "consumption_forecast": { "default": "mdi:chart-line" },
+      "avg_daily": { "default": "mdi:calendar-today" },
+      "cost_to_date": { "default": "mdi:cash" },
+      "cost_forecast": { "default": "mdi:cash-clock" },
+      "paid_to_date": { "default": "mdi:bank-transfer" },
+      "balance_forecast": { "default": "mdi:scale-balance" },
+      "suggested_payment": { "default": "mdi:cash-sync" },
+      "days_since_reading": { "default": "mdi:calendar-clock" }
+    },
+    "binary_sensor": {
+      "reading_due": { "default": "mdi:clipboard-check-outline", "state": { "on": "mdi:clipboard-alert-outline" } }
+    }
+  },
+  "services": {
+    "add_reading": { "service": "mdi:counter" }
+  }
+}

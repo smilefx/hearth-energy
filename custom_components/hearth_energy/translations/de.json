@@ -1,0 +1,109 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Hearth Energy ist bereits eingerichtet."
+    },
+    "step": {
+      "user": {
+        "title": "Hearth Energy",
+        "description": "Zähler, Tarife und Ablesungen verwaltest du im Seitenmenü unter Hearth Energy.",
+        "data": {
+          "require_admin": "Nur für Administratoren"
+        },
+        "data_description": {
+          "require_admin": "Das Panel nur Administratoren zeigen."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "require_admin": "Nur für Administratoren"
+        },
+        "data_description": {
+          "require_admin": "Das Panel nur Administratoren zeigen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "reading": {
+        "name": "Zählerstand"
+      },
+      "last_reading": {
+        "name": "Letzte Ablesung"
+      },
+      "consumption_period": {
+        "name": "Verbrauch Abrechnungszeitraum"
+      },
+      "consumption_forecast": {
+        "name": "Prognose Verbrauch"
+      },
+      "avg_daily": {
+        "name": "Verbrauch pro Tag"
+      },
+      "cost_to_date": {
+        "name": "Kosten bisher"
+      },
+      "cost_forecast": {
+        "name": "Prognose Kosten"
+      },
+      "paid_to_date": {
+        "name": "Abschläge bisher"
+      },
+      "balance_forecast": {
+        "name": "Prognose Guthaben"
+      },
+      "suggested_payment": {
+        "name": "Empfohlener Abschlag"
+      },
+      "days_since_reading": {
+        "name": "Tage seit Ablesung"
+      }
+    },
+    "binary_sensor": {
+      "reading_due": {
+        "name": "Ablesung fällig"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_meter": {
+      "message": "Zähler \"{meter}\" nicht gefunden."
+    },
+    "not_loaded": {
+      "message": "Hearth Energy ist nicht geladen."
+    }
+  },
+  "services": {
+    "add_reading": {
+      "name": "Zählerstand eintragen",
+      "description": "Trägt eine Ablesung für einen Zähler ein.",
+      "fields": {
+        "meter": {
+          "name": "Zähler",
+          "description": "Name, ID oder Geräte-ID des Zählers."
+        },
+        "value": {
+          "name": "Zählerstand",
+          "description": "Der abgelesene Wert."
+        },
+        "timestamp": {
+          "name": "Zeitpunkt",
+          "description": "Zeitpunkt der Ablesung, Standard ist jetzt."
+        },
+        "note": {
+          "name": "Notiz",
+          "description": "Optionale Notiz."
+        },
+        "old_value": {
+          "name": "Endstand alter Zähler",
+          "description": "Nur bei Zählerwechsel: Endstand des ausgebauten Zählers."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+add_reading:
+  fields:
+    meter:
+      required: true
+      example: "Strom"
+      selector:
+        text:
+    value:
+      required: true
+      example: 12345.6
+      selector:
+        number:
+          min: 0
+          max: 100000000
+          step: any
+          mode: box
+    timestamp:
+      selector:
+        datetime:
+    note:
+      selector:
+        text:
+    old_value:
+      selector:
+        number:
+          min: 0
+          max: 100000000
+          step: any
+          mode: box

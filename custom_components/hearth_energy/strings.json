@@ -1,0 +1,109 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Hearth Energy is already set up."
+    },
+    "step": {
+      "user": {
+        "title": "Hearth Energy",
+        "description": "Meters, tariffs and readings are managed in the Hearth Energy sidebar panel.",
+        "data": {
+          "require_admin": "Admins only"
+        },
+        "data_description": {
+          "require_admin": "Show the panel to administrators only."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "require_admin": "Admins only"
+        },
+        "data_description": {
+          "require_admin": "Show the panel to administrators only."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "reading": {
+        "name": "Meter reading"
+      },
+      "last_reading": {
+        "name": "Last reading"
+      },
+      "consumption_period": {
+        "name": "Consumption billing period"
+      },
+      "consumption_forecast": {
+        "name": "Forecast consumption"
+      },
+      "avg_daily": {
+        "name": "Consumption per day"
+      },
+      "cost_to_date": {
+        "name": "Cost so far"
+      },
+      "cost_forecast": {
+        "name": "Forecast cost"
+      },
+      "paid_to_date": {
+        "name": "Paid so far"
+      },
+      "balance_forecast": {
+        "name": "Forecast balance"
+      },
+      "suggested_payment": {
+        "name": "Suggested payment"
+      },
+      "days_since_reading": {
+        "name": "Days since reading"
+      }
+    },
+    "binary_sensor": {
+      "reading_due": {
+        "name": "Reading due"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_meter": {
+      "message": "Meter \"{meter}\" not found."
+    },
+    "not_loaded": {
+      "message": "Hearth Energy is not loaded."
+    }
+  },
+  "services": {
+    "add_reading": {
+      "name": "Add meter reading",
+      "description": "Adds a reading to a meter.",
+      "fields": {
+        "meter": {
+          "name": "Meter",
+          "description": "Name, ID or device ID of the meter."
+        },
+        "value": {
+          "name": "Value",
+          "description": "The value shown on the meter."
+        },
+        "timestamp": {
+          "name": "Timestamp",
+          "description": "When the meter was read, defaults to now."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Optional note."
+        },
+        "old_value": {
+          "name": "Old meter final value",
+          "description": "Only for a meter swap: final value of the removed meter."
+        }
+      }
+    }
+  }
+}
