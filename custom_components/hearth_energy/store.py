@@ -73,6 +73,7 @@ METER_SCHEMA = vol.Schema(
         vol.Required("period_months", default=12): vol.All(vol.Coerce(int), vol.Range(min=1, max=24)),
         vol.Required("payments_per_period", default=12): vol.All(vol.Coerce(int), vol.Range(min=0, max=24)),
         vol.Required("payment_day", default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=31)),
+        vol.Optional("first_payment"): vol.Any(None, "", vol.All(str, _iso_date)),
         vol.Required("tariffs", default=list): [TARIFF_SCHEMA],
         vol.Required("sources", default=list): [str],
         vol.Required("areas", default=list): [str],

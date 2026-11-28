@@ -7,6 +7,8 @@
 const UNIT_CLASS = { kWh: "energy", Wh: "energy", MWh: "energy", "m³": "volume", L: "volume" };
 const DEVICE_CLASS_FOR = { energy: ["energy"], volume: ["gas", "water", "volume"] };
 const HUE = "var(--kc)";
+/** Months between two payments, same rule as the engine. */
+const paymentStep = (months, n) => (n > 0 && n * 2 <= months && months % n === 0 ? months / n : 1);
 
 class HearthEnergyPanel extends HTMLElement {
   constructor() {
@@ -340,6 +342,7 @@ class HearthEnergyPanel extends HTMLElement {
 
     const bal = s.balance_forecast;
     const left = cur.payments.filter((p) => !p.done).length;
+    const nextPay = cur.payments.find((p) => !p.done) || r.periods.find((p) => p.status === "next")?.payments?.[0];
     const finding = bal == null ? "" : bal < -0.5
       ? this.t("find_meter_due", { amount: this.fmt.money(-bal), pay: this.fmt.money(s.suggested_payment) })
       : this.t("find_meter_credit", { amount: this.fmt.money(bal), pay: this.fmt.money(s.suggested_payment) });
@@ -353,6 +356,7 @@ class HearthEnergyPanel extends HTMLElement {
           <div class="it"><span>${esc(this.t("cost_forecast"))}</span><b class="num">${this.fmt.money(s.cost_forecast, 2)}</b></div>
           <div class="it"><span>${esc(this.t("payments_total"))}</span><b class="num">${this.fmt.money(s.paid_total, 2)}</b></div>
           <div class="it"><span>${esc(this.t("payment"))}</span><b class="num">${this.fmt.money(s.monthly_payment, 2)}${left ? ` <span class="muted" style="font-weight:500">${esc(this.t("payments_left", { n: left }))}</span>` : ""}</b></div>
+          ${nextPay ? `<div class="it"><span>${esc(this.t("next_payment"))}</span><b class="num">${this.fmt.money(nextPay.amount, 2)} <span class="muted" style="font-weight:500">${this.fmt.date(nextPay.date)}</span></b></div>` : ""}
           <div class="it"><span>${esc(this.t("suggested"))}</span><b class="num">${s.suggested_payment != null ? this.fmt.money(s.suggested_payment, 2) : "-"}</b></div>
         </div>
       </section>`;
@@ -682,6 +686,7 @@ class HearthEnergyPanel extends HTMLElement {
       z_number: d.kind === "gas" ? n(d._z) || null : null,
       number: d.number || "", provider: d.provider || "",
       period_start: d.period_start, period_months: d.period_months, payments_per_period: d.payments_per_period, payment_day: d.payment_day,
+      first_payment: paymentStep(d.period_months, d.payments_per_period) > 1 ? d.first_payment || null : null,
       tariffs: d.tariffs.map((t) => ({
         id: t.id, valid_from: t.valid_from, note: t.note || "",
         unit_price: cent ? n(t._up) / 100 : n(t._up),
@@ -740,7 +745,8 @@ class HearthEnergyPanel extends HTMLElement {
 
     const billingPanel = `<div class="fields">${this.dateField("draft.period_start", d.period_start, this.t("period_start"))}
         ${seg("period_months", [[12, "12"], [6, "6"], [3, "3"], [1, "1"]], this.t("period_length"))}</div>
-      <div class="fields">${stepper("payments_per_period", this.t("payments_n"), 0, 24)}${stepper("payment_day", this.t("payment_day"), 1, 28, (v) => `${v}.`)}</div>`;
+      <div class="fields">${stepper("payments_per_period", this.t("payments_n"), 0, 24)}${stepper("payment_day", this.t("payment_day"), 1, 28, (v) => `${v}.`)}</div>
+      ${paymentStep(d.period_months, d.payments_per_period) > 1 ? `<div class="fields">${this.dateField("draft.first_payment", d.first_payment, this.t("first_payment"))}</div>` : ""}`;
 
     const tariffsPanel = `<div class="row between"><span class="lbl">${esc(this.t("base_price"))}</span>
         <div class="seg">${["year", "month"].map((k) => `<button class="${d._baseMode === k ? "sel" : ""}" data-act="basemode" data-mode="${k}">${esc(this.t(k === "year" ? "per_year" : "per_month"))}</button>`).join("")}</div></div>
@@ -775,7 +781,9 @@ class HearthEnergyPanel extends HTMLElement {
 
     const curT = d.tariffs.slice().sort((a, b) => a.valid_from.localeCompare(b.valid_from)).filter((t) => t.valid_from <= isoDate(new Date())).pop() || d.tariffs[0];
     const descMeter = [this.kindLabel(d.kind), d.unit, d.provider].filter(Boolean).join(", ");
-    const descBilling = `${this.fmt.date(d.period_start)}, ${this.t("months_n", { n: d.period_months })}, ${d.payments_per_period} x ${this.t("payment")}`;
+    const step = paymentStep(d.period_months, d.payments_per_period);
+    const payDay = d.first_payment && step > 1 ? Number(d.first_payment.slice(8, 10)) : d.payment_day;
+    const descBilling = `${this.fmt.date(d.period_start)}, ${this.t("months_n", { n: d.period_months })}. ${this.t("schedule", { n: d.payments_per_period, rhythm: step > 1 ? this.t("every_n_months", { n: step }) : this.t("monthly"), day: payDay })}`;
     const descTariff = curT ? `${curT._up || 0} ${priceSuffix}, ${this.t("payment")} ${curT._mp || 0} ${cur}` : "";
     const nSources = d.sources.length + viaAreas.filter((id) => !excl.has(id)).length;
     const descSources = `${nSources} ${this.t("entities")}${d.areas.length ? `, ${d.areas.length} ${this.t("areas")}` : ""}`;
@@ -915,6 +923,7 @@ class HearthEnergyPanel extends HTMLElement {
   _onInput(e) {
     const dateEl = e.target.closest?.("[data-date]");
     if (dateEl) {
+      if (!dateEl.value.trim() && dateEl.dataset.date === "draft.first_payment") { this.setPath(dateEl.dataset.date, ""); this.markDirty(); return; }
       const iso = this.fmt.parseDate(dateEl.value);
       dateEl.closest(".input")?.classList.toggle("invalid", !!dateEl.value.trim() && !iso);
       if (iso) {

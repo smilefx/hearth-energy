@@ -108,6 +108,34 @@ def period_bounds(anchor: date, months: int, k: int) -> tuple[date, date]:
     return add_months(anchor, k * months), add_months(anchor, (k + 1) * months)
 
 
+def payment_step(period_months: int, payments: int) -> int:
+    """Months between two payments.
+
+    6 payments in 12 months are paid every 2 months, 4 every 3 months. Counts that
+    do not divide the period (11 of 12) are paid monthly from the first month.
+    """
+    if payments > 0 and payments * 2 <= period_months and period_months % payments == 0:
+        return period_months // payments
+    return 1
+
+
+def payment_dates(first: date, step: int, start: date, end: date, limit: int) -> list[date]:
+    """Payment dates in [start, end): every `step` months on first's day, at most `limit`."""
+    if limit <= 0:
+        return []
+    j = ((start.year - first.year) * 12 + start.month - first.month) // step - 1
+    out: list[date] = []
+    while len(out) < limit:
+        d = add_months(first, j * step)
+        j += 1
+        if d < start:
+            continue
+        if d >= end:
+            break
+        out.append(d)
+    return out
+
+
 def tariff_at(tariffs: list[dict[str, Any]], day: date) -> dict[str, Any]:
     """Tariff valid on `day` (latest valid_from <= day, else the earliest one)."""
     if not tariffs:
@@ -243,6 +271,10 @@ def compute(
     months = int(_num(meter.get("period_months"), 12)) or 12
     payments_n = int(_num(meter.get("payments_per_period"), months))
     payment_day = int(_num(meter.get("payment_day"), 1)) or 1
+    pay_step = payment_step(months, payments_n)
+    # One known payment fixes the rhythm: the first one given, else the payment
+    # day in the first month of the anchor period.
+    pay_anchor = parse_date(meter["first_payment"]) if meter.get("first_payment") else add_months(anchor, 0, payment_day)
     shape = _Shape(meter, temps)
 
     points, warnings = continuous_counter(meter.get("readings") or [])
@@ -403,10 +435,7 @@ def compute(
 
         payments = []
         paid_total = paid_to_date = 0.0
-        for i in range(payments_n):
-            pay_date = add_months(start, i, payment_day)
-            if pay_date >= end:
-                break
+        for pay_date in payment_dates(pay_anchor, pay_step, start, end, payments_n):
             amount = _num(tariff(pay_date).get("monthly_payment"))
             payments.append({"date": pay_date.isoformat(), "amount": _r(amount, 2), "done": pay_date <= today})
             paid_total += amount
