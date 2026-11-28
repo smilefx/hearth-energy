@@ -84,6 +84,45 @@ class Fmt {
   monthYear(iso) {
     return this.date(iso, { month: "short", year: "numeric" });
   }
+  /** Money as HTML with the cents and the currency set smaller and grey. */
+  moneyHtml(v, { signed = false, digits = 2 } = {}) {
+    if (v == null || Number.isNaN(v)) return `<span class="muted">-</span>`;
+    const nf = new Intl.NumberFormat(this.lang, { style: "currency", currency: this.currency, minimumFractionDigits: digits, maximumFractionDigits: digits });
+    const sign = signed ? (v > 0.004 ? "+" : v < -0.004 ? "-" : "") : v < 0 ? "-" : "";
+    let main = "", small = "";
+    let afterInt = false;
+    for (const p of nf.formatToParts(Math.abs(v))) {
+      if (p.type === "integer" || p.type === "group") { main += p.value; afterInt = true; }
+      else if (p.type === "currency" && !afterInt) main += p.value;
+      else if (afterInt) small += p.value;
+      else main += p.value;
+    }
+    return `${sign}${esc(main.trim())}<span class="cents">${esc(small)}</span>`;
+  }
+  /** The locale's day/month/year order, e.g. ["day","month","year"]. */
+  dateOrder() {
+    this._order ||= new Intl.DateTimeFormat(this.lang, { day: "2-digit", month: "2-digit", year: "numeric" })
+      .formatToParts(new Date(2001, 10, 23)).filter((p) => ["day", "month", "year"].includes(p.type)).map((p) => p.type);
+    return this._order;
+  }
+  /** Parse a typed date ("23.11.2025", "23.11.25", "2025-11-23", locale order) to ISO, or null. */
+  parseDate(text) {
+    const s = String(text || "").trim();
+    let y, m, d;
+    let mm = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (mm) [y, m, d] = [mm[1], mm[2], mm[3]].map(Number);
+    else {
+      mm = s.match(/^(\d{1,4})\D(\d{1,2})\D(\d{2,4})$/);
+      if (!mm) return null;
+      const parts = {};
+      this.dateOrder().forEach((k, i) => { parts[k] = Number(mm[i + 1]); });
+      [y, m, d] = [parts.year, parts.month, parts.day];
+      if (y < 100) y += y > 70 ? 1900 : 2000;
+    }
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d || y < 1950 || y > 2100) return null;
+    return isoDate(dt);
+  }
   periodLabel(p) {
     const a = parseIso(p.start).getFullYear(), b = parseIso(p.end).getFullYear();
     return a === b ? String(a) : `${a}/${String(b).slice(2)}`;

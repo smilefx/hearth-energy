@@ -20,6 +20,7 @@ Model
 
 from __future__ import annotations
 
+from bisect import bisect_right
 import math
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -44,6 +45,8 @@ TREND_WINDOW = 90
 TREND_MIN_DAYS = 14
 TREND_CLAMP = (0.6, 1.6)
 RECENT_DAYS = 62
+MIN_PERIOD_COVERAGE = 0.2
+LAST_PERIOD_DAYS = 120  # a finished period stays "the bill to expect" this long
 
 
 # --------------------------------------------------------------------------- #
@@ -117,6 +120,21 @@ def tariff_at(tariffs: list[dict[str, Any]], day: date) -> dict[str, Any]:
         else:
             break
     return current
+
+
+class TariffLookup:
+    """Fast 'tariff valid on day' lookup over a sorted tariff list."""
+
+    def __init__(self, tariffs: list[dict[str, Any]]) -> None:
+        self.items = sorted(tariffs or [], key=lambda t: parse_date(t["valid_from"]))
+        self.starts = [parse_date(t["valid_from"]).toordinal() for t in self.items]
+        self._empty = {"unit_price": 0.0, "base_price_year": 0.0, "monthly_payment": 0.0}
+
+    def __call__(self, day: date) -> dict[str, Any]:
+        if not self.items:
+            return self._empty
+        i = bisect_right(self.starts, day.toordinal()) - 1
+        return self.items[max(0, i)]
 
 
 def _num(value: Any, default: float = 0.0) -> float:
@@ -220,6 +238,7 @@ def compute(
     kind = meter.get("kind") or "other"
     factor = _num(meter.get("factor"), 1.0) or 1.0
     tariffs = meter.get("tariffs") or []
+    tariff = TariffLookup(tariffs)
     anchor = parse_date(meter.get("period_start") or date(today.year, 1, 1))
     months = int(_num(meter.get("period_months"), 12)) or 12
     payments_n = int(_num(meter.get("payments_per_period"), months))
@@ -356,10 +375,10 @@ def compute(
             a, e = day_values(d)
             if status == "next":
                 a, e = 0.0, (est_for(d) if profile else 0.0)
-            tariff = tariff_at(tariffs, d)
+            tar = tariff(d)
             amount = a + e
-            day_cost = amount * factor * _num(tariff.get("unit_price"))
-            base = _num(tariff.get("base_price_year")) / 365.0
+            day_cost = amount * factor * _num(tar.get("unit_price"))
+            base = _num(tar.get("base_price_year")) / 365.0
             cons_a += a
             cons_e += e
             cost_energy += day_cost
@@ -388,7 +407,7 @@ def compute(
             pay_date = add_months(start, i, payment_day)
             if pay_date >= end:
                 break
-            amount = _num(tariff_at(tariffs, pay_date).get("monthly_payment"))
+            amount = _num(tariff(pay_date).get("monthly_payment"))
             payments.append({"date": pay_date.isoformat(), "amount": _r(amount, 2), "done": pay_date <= today})
             paid_total += amount
             if pay_date <= today:
@@ -425,8 +444,8 @@ def compute(
             }
         )
 
-    # Drop leading periods without any data (before the first reading).
-    while len(periods) > 2 and not periods[0]["has_data"]:
+    # Drop leading periods without data, or barely covered by readings (mostly guessed).
+    while len(periods) > 2 and (not periods[0]["has_data"] or (periods[0]["status"] == "past" and periods[0]["coverage"] < MIN_PERIOD_COVERAGE)):
         periods.pop(0)
     result["periods"] = periods
 
@@ -456,8 +475,9 @@ def compute(
         "next_suggested_payment": float(math.ceil(nxt["cost_total"] / payments_n)) if payments_n and profile else None,
         "avg_daily": None,
         "vs_last_period": None,
-        "unit_price": _num(tariff_at(tariffs, today).get("unit_price")),
-        "monthly_payment": _num(tariff_at(tariffs, today).get("monthly_payment")),
+        "unit_price": _num(tariff(today).get("unit_price")),
+        "monthly_payment": _num(tariff(today).get("monthly_payment")),
+        "last_period": None,
     }
     if elapsed > 0:
         summary["avg_daily"] = _r(current["consumption_to_date"] / elapsed)
@@ -465,6 +485,12 @@ def compute(
         same = sum(prev["cumulative"][: elapsed][-1:]) if prev["cumulative"] else 0.0
         if same > 0:
             summary["vs_last_period"] = _r(current["consumption_to_date"] / same - 1, 3)
+    last = next((p for p in periods if p["index"] == -1), None)
+    if last and last["has_data"] and (today - parse_date(last["end"])).days <= LAST_PERIOD_DAYS:
+        summary["last_period"] = {
+            k: last[k]
+            for k in ("start", "end", "consumption", "billing_consumption", "cost_total", "paid_total", "balance", "coverage", "avg_daily")
+        }
     if not profile:
         for key in ("consumption_forecast", "billing_consumption_forecast", "cost_forecast", "balance_forecast"):
             summary[key] = None
@@ -510,16 +536,19 @@ def compute(
         )
     result["recent"] = recent
 
-    # Split of the current period (reading-backed days only).
+    # Split of the last 12 months that are backed by readings.
     split: dict[str, float] = defaultdict(float)
     split_total = 0.0
-    cur_start, cur_end = parse_date(current["start"]), parse_date(current["end"])
+    split_end = last_reading_day or today
+    split_start = split_end - timedelta(days=364)
     for d, v in actual.items():
-        if cur_start <= d <= cur_end:
+        if split_start <= d <= split_end:
             split_total += v
             for src, sv in known.get(d, {}).items():
                 split[src] += sv
     result["split"] = {
+        "start": split_start.isoformat(),
+        "end": split_end.isoformat(),
         "total": _r(split_total),
         "sources": {s: _r(v) for s, v in sorted(split.items(), key=lambda kv: -kv[1])},
         "rest": _r(max(0.0, split_total - sum(split.values()))),

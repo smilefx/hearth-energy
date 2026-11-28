@@ -1,4 +1,4 @@
-/*! Hearth Energy panel v0.1.0 - MIT. Figtree font (OFL), Lucide icons (ISC). */
+/*! Hearth Energy panel v0.2.0 - MIT. Figtree font (OFL), Lucide icons (ISC). */
 (() => {
 "use strict";
 const HEARTH_FONT_B64 = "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";
@@ -6,6 +6,31 @@ const HEARTH_ICONS = {"lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5
 const STRINGS = {
 en: {
 title: "Hearth Energy",
+overview_h1: "Overview",
+bill_title: "Bill {period}",
+bill_on: "Bill on {date}",
+find_due: "{name}: about {amount} back payment expected for {period}",
+find_credit: "{name}: about {amount} credit expected for {period}",
+find_ok: "Payments cover the expected cost on every meter",
+find_meter_due: "About {amount} back payment expected. A payment of {pay} a month would balance it.",
+find_meter_credit: "About {amount} credit expected. {pay} a month would still be enough.",
+settle_paid: "Paid {a} of {b}",
+settle_cost: "Expected cost {a}",
+covers: "Payments cover {p} of the expected cost",
+last_done: "{period} is over, the bill is due",
+last_figure: "{amount} {kind}",
+vs_last_full: "{pct} vs {period} up to the same day",
+read_ago: "Read {when}",
+forecast_to: "Forecast {v} by {date}",
+this_period: "This period",
+prev_period: "Earlier periods",
+payments_left: "{n} payments left",
+period_end: "Period ends",
+sources_note: "Measured by sub meters",
+estimated_days: "No reading yet",
+tariff_change: "New tariff",
+months_label: "Months",
+open_meter: "Open",
 all: "All meters",
 add_meter: "Add meter",
 new_meter: "New meter",
@@ -137,6 +162,31 @@ weekdays_short: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
 },
 de: {
 title: "Hearth Energy",
+overview_h1: "Übersicht",
+bill_title: "Abrechnung {period}",
+bill_on: "Abrechnung am {date}",
+find_due: "{name}: für {period} sind etwa {amount} Nachzahlung zu erwarten",
+find_credit: "{name}: für {period} sind etwa {amount} Guthaben zu erwarten",
+find_ok: "Die Abschläge decken bei allen Zählern die erwarteten Kosten",
+find_meter_due: "Etwa {amount} Nachzahlung zu erwarten. Mit {pay} im Monat wäre es ausgeglichen.",
+find_meter_credit: "Etwa {amount} Guthaben zu erwarten. {pay} im Monat würden auch reichen.",
+settle_paid: "Gezahlt {a} von {b}",
+settle_cost: "Erwartete Kosten {a}",
+covers: "Die Abschläge decken {p} der erwarteten Kosten",
+last_done: "{period} ist abgeschlossen, die Abrechnung steht an",
+last_figure: "{amount} {kind}",
+vs_last_full: "{pct} gegenüber {period} bis zum gleichen Tag",
+read_ago: "Abgelesen {when}",
+forecast_to: "Prognose {v} bis {date}",
+this_period: "Dieser Zeitraum",
+prev_period: "Frühere Zeiträume",
+payments_left: "noch {n} Abschläge",
+period_end: "Zeitraum endet",
+sources_note: "Über Zwischenzähler gemessen",
+estimated_days: "Noch nicht abgelesen",
+tariff_change: "Neuer Tarif",
+months_label: "Monate",
+open_meter: "Öffnen",
 all: "Alle Zähler",
 add_meter: "Zähler anlegen",
 new_meter: "Neuer Zähler",
@@ -343,6 +393,42 @@ return d ? new Intl.DateTimeFormat(this.lang, { hour: "2-digit", minute: "2-digi
 monthYear(iso) {
 return this.date(iso, { month: "short", year: "numeric" });
 }
+moneyHtml(v, { signed = false, digits = 2 } = {}) {
+if (v == null || Number.isNaN(v)) return `<span class="muted">-</span>`;
+const nf = new Intl.NumberFormat(this.lang, { style: "currency", currency: this.currency, minimumFractionDigits: digits, maximumFractionDigits: digits });
+const sign = signed ? (v > 0.004 ? "+" : v < -0.004 ? "-" : "") : v < 0 ? "-" : "";
+let main = "", small = "";
+let afterInt = false;
+for (const p of nf.formatToParts(Math.abs(v))) {
+if (p.type === "integer" || p.type === "group") { main += p.value; afterInt = true; }
+else if (p.type === "currency" && !afterInt) main += p.value;
+else if (afterInt) small += p.value;
+else main += p.value;
+}
+return `${sign}${esc(main.trim())}<span class="cents">${esc(small)}</span>`;
+}
+dateOrder() {
+this._order ||= new Intl.DateTimeFormat(this.lang, { day: "2-digit", month: "2-digit", year: "numeric" })
+.formatToParts(new Date(2001, 10, 23)).filter((p) => ["day", "month", "year"].includes(p.type)).map((p) => p.type);
+return this._order;
+}
+parseDate(text) {
+const s = String(text || "").trim();
+let y, m, d;
+let mm = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+if (mm) [y, m, d] = [mm[1], mm[2], mm[3]].map(Number);
+else {
+mm = s.match(/^(\d{1,4})\D(\d{1,2})\D(\d{2,4})$/);
+if (!mm) return null;
+const parts = {};
+this.dateOrder().forEach((k, i) => { parts[k] = Number(mm[i + 1]); });
+[y, m, d] = [parts.year, parts.month, parts.day];
+if (y < 100) y += y > 70 ? 1900 : 2000;
+}
+const dt = new Date(y, m - 1, d);
+if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d || y < 1950 || y > 2100) return null;
+return isoDate(dt);
+}
 periodLabel(p) {
 const a = parseIso(p.start).getFullYear(), b = parseIso(p.end).getFullYear();
 return a === b ? String(a) : `${a}/${String(b).slice(2)}`;
@@ -369,71 +455,89 @@ return { rows, bad };
 }
 const CHARTS = new Map();
 let chartSeq = 0;
-function niceStep(max, count) {
-if (!(max > 0)) return 1;
+function niceTicks(max, count) {
+if (!(max > 0)) max = 1;
 const raw = max / count;
 const mag = 10 ** Math.floor(Math.log10(raw));
-const norm = raw / mag;
-return (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) || 10 * mag;
+let top = Math.ceil(max / step) * step;
+if (top <= max) top += step;
+const out = [];
+for (let v = 0; v <= top + step / 2; v += step) out.push(+v.toFixed(10));
+return out;
 }
 function yAxis(max, h, pad, w, fmtTick) {
-const step = niceStep(max, h < 180 ? 3 : 4);
-const top = Math.max(step, Math.ceil(max / step) * step);
-const ticks = [];
-for (let v = 0; v <= top + 1e-9; v += step) ticks.push(v);
+const ticks = niceTicks(max, h < 200 ? 3 : 4);
+const top = ticks[ticks.length - 1];
 const plotH = h - pad.t - pad.b;
 const y = (v) => pad.t + plotH - (v / top) * plotH;
 const grid = ticks
-.map((v) => `<line class="grid" x1="${pad.l}" x2="${w - pad.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${pad.l - 8}" y="${y(v)}" text-anchor="end" dominant-baseline="middle">${fmtTick(v)}</text>`)
+.map((v, i) => `<line class="${i === 0 ? "base" : "grid"}" x1="${pad.l}" x2="${w - pad.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${pad.l - 10}" y="${y(v) + 4}" text-anchor="end">${esc(fmtTick(v))}</text>`)
 .join("");
 return { y, top, grid };
 }
+const textW = (s, size = 12) => String(s).length * size * 0.56;
 function lineChart({ w, h, n, series, xLabels, fmtTick, tip, markers = [] }) {
 const id = `c${++chartSeq}`;
-const pad = { l: 48, r: 14, t: 12, b: 26 };
+if (w < 520) series = series.map((s) => ({ ...s, endLabel: undefined, endSub: undefined }));
+const withEnd = series.some((s) => s.endLabel);
+const endW = withEnd ? Math.min(150, Math.max(...series.filter((s) => s.endLabel).map((s) => Math.max(textW(s.endLabel), textW(s.endSub || "")))) + 18) : 0;
+const pad = { l: 56, r: 12 + endW, t: markers.some((m) => m.label) ? 28 : 12, b: 28 };
 const max = Math.max(1e-9, ...series.flatMap((s) => s.values.filter((v) => v != null)));
 const { y, grid } = yAxis(max, h, pad, w, fmtTick);
 const plotW = w - pad.l - pad.r;
 const x = (i) => pad.l + (n <= 1 ? 0 : (i / (n - 1)) * plotW);
 const path = (vals, from, to, step) => {
-let d = "", pen = false, prevY = null;
+let d = "", pen = false;
 for (let i = from; i <= to && i < vals.length; i++) {
 const v = vals[i];
 if (v == null) { pen = false; continue; }
 if (!pen) { d += `M${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; }
 else if (step) d += `H${x(i).toFixed(1)}V${y(v).toFixed(1)}`;
 else d += `L${x(i).toFixed(1)},${y(v).toFixed(1)}`;
-prevY = v;
 }
 return d;
 };
 let marks = "";
+const ends = [];
 for (const s of series) {
 const last = s.values.length - 1;
 const cut = s.dashFrom != null ? Math.min(s.dashFrom, last) : last;
-const cls = `ln${s.faint ? " faint" : ""}`;
+const cls = `ln${s.thin ? " thin" : ""}`;
 if (s.area) {
 const top = path(s.values, 0, cut, s.step);
 if (top) marks += `<path class="area" d="${top}V${y(0)}H${x(0)}Z" style="fill:${s.color}"/>`;
 }
 marks += `<path class="${cls}" d="${path(s.values, 0, cut, s.step)}" style="stroke:${s.color}"/>`;
-if (s.dashFrom != null && s.dashFrom < last) {
-marks += `<path class="${cls} dash" d="${path(s.values, cut, last, s.step)}" style="stroke:${s.color}"/>`;
+if (s.dashFrom != null && s.dashFrom < last) marks += `<path class="${cls} dash" d="${path(s.values, cut, last, s.step)}" style="stroke:${s.color}"/>`;
+if (s.dot && s.values[cut] != null) marks += `<circle class="dot" cx="${x(cut)}" cy="${y(s.values[cut])}" r="5" style="fill:${s.color}"/>`;
+if (s.endLabel) {
+let li = last;
+while (li > 0 && s.values[li] == null) li--;
+if (s.values[li] != null) ends.push({ y: y(s.values[li]), x: x(li), label: s.endLabel, sub: s.endSub, color: s.color });
 }
-if (s.endDot && s.values[cut] != null) {
-marks += `<circle class="dot" cx="${x(cut)}" cy="${y(s.values[cut])}" r="4.5" style="fill:${s.color}"/>`;
 }
-}
-const mk = markers.map((m) => `<line class="marker" x1="${x(m.i)}" x2="${x(m.i)}" y1="${pad.t}" y2="${h - pad.b}"/>`).join("");
+ends.sort((a, b) => a.y - b.y);
+const gapY = 30;
+for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gapY) ends[i].y = ends[i - 1].y + gapY;
+const over = ends.length ? ends[ends.length - 1].y - (h - pad.b) : 0;
+if (over > 0) ends.forEach((e) => { e.y -= over; });
+const endHtml = ends.map((e) => `<line x1="${w - pad.r + 4}" x2="${w - pad.r + 12}" y1="${e.y}" y2="${e.y}" style="stroke:${e.color};stroke-width:2"/>
+<text class="endlbl" x="${w - pad.r + 16}" y="${e.y + (e.sub ? -1 : 4)}">${esc(e.label)}</text>${e.sub ? `<text class="endlbl sub" x="${w - pad.r + 16}" y="${e.y + 14}">${esc(e.sub)}</text>` : ""}`).join("");
+const mk = markers.map((m) => {
+const mx = x(m.i);
+const anchor = mx > w - pad.r - 60 ? "end" : mx < pad.l + 60 ? "start" : "middle";
+return `<line class="marker" x1="${mx}" x2="${mx}" y1="${pad.t - (m.label ? 6 : 0)}" y2="${h - pad.b}"/>${m.label ? `<text class="ann" x="${mx}" y="${pad.t - 12}" text-anchor="${anchor}">${esc(m.label)}</text>` : ""}`;
+}).join("");
 const xl = (xLabels || []).map((l) => `<text class="tick" x="${x(l.i)}" y="${h - 8}" text-anchor="${l.anchor || "middle"}">${esc(l.label)}</text>`).join("");
 CHARTS.set(id, {
 kind: "line", n, pad, w, h, tip,
 at: (px) => clamp(Math.round(((px - pad.l) / plotW) * (n - 1)), 0, n - 1),
 xOf: x,
-dots: (i) => series.filter((s) => !s.faint && s.values[i] != null).map((s) => ({ x: x(i), y: y(s.values[i]), color: s.color })),
+dots: (i) => series.filter((s) => !s.thin && s.values[i] != null).map((s) => ({ x: x(i), y: y(s.values[i]), color: s.color })),
 });
 return `<svg class="chart" data-chart="${id}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">
-${grid}${mk}${marks}${xl}
+${grid}${mk}${marks}${endHtml}${xl}
 <line class="cross" x1="0" x2="0" y1="${pad.t}" y2="${h - pad.b}" visibility="hidden"/>
 <g class="hoverdots"></g>
 <rect class="hit" x="${pad.l}" y="0" width="${plotW}" height="${h}" fill="transparent"/>
@@ -441,14 +545,14 @@ ${grid}${mk}${marks}${xl}
 }
 function barChart({ w, h, groups, fmtTick, tip, maxBar = 24, labelEvery = 1 }) {
 const id = `c${++chartSeq}`;
-const pad = { l: 48, r: 10, t: 12, b: 26 };
+const pad = { l: 56, r: 8, t: 12, b: 28 };
 const totals = groups.flatMap((g) => g.stacks.map((s) => s.segments.reduce((a, b) => a + Math.max(0, b.v || 0), 0)));
 const { y, grid } = yAxis(Math.max(1e-9, ...totals), h, pad, w, fmtTick);
 const plotW = w - pad.l - pad.r;
 const band = plotW / Math.max(1, groups.length);
 const stacksN = Math.max(1, ...groups.map((g) => g.stacks.length));
 const gap = 2;
-const barW = Math.max(2, Math.min(maxBar, (band * 0.72 - gap * (stacksN - 1)) / stacksN));
+const barW = Math.max(2, Math.min(maxBar, (band * 0.74 - gap * (stacksN - 1)) / stacksN));
 const groupW = barW * stacksN + gap * (stacksN - 1);
 let marks = "";
 groups.forEach((g, gi) => {
@@ -473,7 +577,7 @@ base += seg.v;
 });
 });
 const xl = groups
-.map((g, gi) => (gi % labelEvery === 0 || gi === groups.length - 1) && g.label
+.map((g, gi) => (gi % labelEvery === 0) && g.label
 ? `<text class="tick" x="${pad.l + gi * band + band / 2}" y="${h - 8}" text-anchor="middle">${esc(g.label)}</text>` : "")
 .join("");
 CHARTS.set(id, {
@@ -493,14 +597,13 @@ if (!model) return;
 const hit = svg.querySelector(".hit");
 const move = (e) => {
 const r = svg.getBoundingClientRect();
-const scale = model.w / r.width;
-const px = (e.clientX - r.left) * scale;
+const px = (e.clientX - r.left) * (model.w / r.width);
 const i = model.at(px);
 if (model.kind === "line") {
 const cx = model.xOf(i);
 const cross = svg.querySelector(".cross");
 cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
-svg.querySelector(".hoverdots").innerHTML = model.dots(i).map((d) => `<circle class="dot" cx="${d.x}" cy="${d.y}" r="4.5" style="fill:${d.color}"/>`).join("");
+svg.querySelector(".hoverdots").innerHTML = model.dots(i).map((d) => `<circle class="dot" cx="${d.x}" cy="${d.y}" r="5" style="fill:${d.color}"/>`).join("");
 } else {
 const b = model.band(i);
 const hl = svg.querySelector(".bandhl");
@@ -511,10 +614,10 @@ if (!html) { tooltip.hidden = true; return; }
 tooltip.innerHTML = html;
 tooltip.hidden = false;
 const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
-let left = e.clientX + 14;
-if (left + tw > window.innerWidth - 8) left = e.clientX - tw - 14;
-let top = e.clientY - th - 12;
-if (top < 8) top = e.clientY + 16;
+let left = e.clientX + 16;
+if (left + tw > window.innerWidth - 8) left = e.clientX - tw - 16;
+let top = e.clientY - th - 14;
+if (top < 8) top = e.clientY + 18;
 tooltip.style.transform = `translate(${Math.max(8, left)}px, ${top}px)`;
 };
 const leave = () => {
@@ -537,250 +640,341 @@ return `<div class="tt-title">${esc(title)}</div>${rows
 }
 const PANEL_CSS = `
 :host{
---h-accent:var(--hearth-accent,var(--primary-color,#2a78d6));
---h-bg:var(--hearth-bg,var(--primary-background-color,#f4f4f1));
---h-surface:var(--hearth-surface,var(--card-background-color,#fff));
---h-surface-2:var(--hearth-surface-2,var(--secondary-background-color,#efefec));
---h-ink:var(--hearth-text,var(--primary-text-color,#141416));
---h-text-2:var(--hearth-text-2,var(--secondary-text-color,#62626a));
---h-muted:color-mix(in srgb,var(--h-text-2) 70%,transparent);
---h-line:color-mix(in srgb,var(--h-ink) 9%,transparent);
---h-radius:var(--hearth-radius,22px);
---h-radius-s:14px;
---h-radius-xs:10px;
---h-font:var(--hearth-font,"Hearth Sans","Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);
---h-float:0 12px 36px rgba(10,10,14,.20),0 2px 8px rgba(10,10,14,.08);
---good:#0f8a3c; --good-bg:color-mix(in srgb,#0f8a3c 12%,transparent);
---bad:#c93534; --bad-bg:color-mix(in srgb,#c93534 11%,transparent);
---warn:#a76500; --warn-bg:color-mix(in srgb,#eda100 18%,transparent);
---s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
---s-rest:color-mix(in srgb,var(--h-ink) 22%,var(--h-surface));
---s-old:color-mix(in srgb,var(--h-ink) 18%,var(--h-surface));
---k-electricity:#eda100; --k-gas:#eb6834; --k-water:#2a78d6; --k-heat:#e34948; --k-oil:#6250d6; --k-other:#1baf7a;
-display:block;min-height:100vh;background:var(--h-bg);font-family:var(--h-font);color:var(--h-ink);
-font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+--ground:var(--primary-background-color,#f3f5f7);
+--surface:var(--card-background-color,var(--ha-card-background,#fff));
+--text:var(--primary-text-color,#1b1d1f);
+--muted:color-mix(in srgb,var(--secondary-text-color,#5c6064) 88%,var(--text));
+--well:color-mix(in srgb,var(--text) 4%,var(--surface));
+--field:color-mix(in srgb,var(--text) 6%,var(--surface));
+--field-hover:color-mix(in srgb,var(--text) 9%,var(--surface));
+--active:color-mix(in srgb,var(--text) 9%,var(--surface));
+--border:color-mix(in srgb,var(--text) 11%,var(--surface));
+--rule:color-mix(in srgb,var(--text) 8%,var(--surface));
+--control:color-mix(in srgb,var(--text) 22%,var(--surface));
+--grid:color-mix(in srgb,var(--text) 9%,var(--surface));
+--primary:var(--text);
+--on-primary:var(--surface);
+--focus:var(--primary-color,#1d5fd6);
+--positive:#2f7a45; --negative:#c41c29;
+--pill-positive-bg:#dcfae5; --pill-positive-ink:#04250e;
+--pill-negative-bg:#ffedea; --pill-negative-ink:#831c1e;
+--pill-warning-bg:#fffbeb; --pill-warning-ink:#92400e;
+--pill-neutral-bg:color-mix(in srgb,var(--text) 7%,var(--surface)); --pill-neutral-ink:var(--text);
+--past:color-mix(in srgb,var(--text) 42%,var(--surface));
+--older:color-mix(in srgb,var(--text) 20%,var(--surface));
+--rest:color-mix(in srgb,var(--text) 16%,var(--surface));
+--r-card:20px; --r-inner:10px; --r-small:8px; --r-chip:5px;
+--gap:24px; --pad:24px;
+--font:var(--hearth-font,"Hearth Sans","Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);
+--float:0 12px 36px rgba(10,10,14,.18),0 2px 8px rgba(10,10,14,.08);
+display:block;min-height:100vh;background:var(--ground);color:var(--text);font-family:var(--font);
+font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
 }
 :host([dark]){
---good:#3fbf6e; --good-bg:color-mix(in srgb,#3fbf6e 16%,transparent);
---bad:#ef6b6a; --bad-bg:color-mix(in srgb,#ef6b6a 16%,transparent);
---warn:#e0a630; --warn-bg:color-mix(in srgb,#c98500 22%,transparent);
---s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
---h-float:0 12px 36px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3);
+--positive:#55c27f; --negative:#f0727c;
+--pill-positive-bg:#17301f; --pill-positive-ink:#7fdca2;
+--pill-negative-bg:#3a1b1f; --pill-negative-ink:#ff9aa1;
+--pill-warning-bg:#33270f; --pill-warning-ink:#f3c26b;
+--float:0 12px 36px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35);
 }
+.k-electricity{--kc:#b45309;--ks:#fdf0d5;--ki:#6f3800}
+.k-gas{--kc:#2a8798;--ks:#d9f1f4;--ki:#0e4f5a}
+.k-water{--kc:#1d5fd6;--ks:#dcf1ff;--ki:#0a3a80}
+.k-heat{--kc:#be185d;--ks:#fde2ee;--ki:#831843}
+.k-oil{--kc:#7c5a2e;--ks:#f1e7d8;--ki:#4a3519}
+.k-other{--kc:#4b5563;--ks:#eceff3;--ki:#2d3640}
+:host([dark]) .k-electricity{--kc:#e6a443;--ks:color-mix(in srgb,#e6a443 18%,var(--surface));--ki:#ffd89a}
+:host([dark]) .k-gas{--kc:#4fb8c9;--ks:color-mix(in srgb,#4fb8c9 18%,var(--surface));--ki:#a9e6ef}
+:host([dark]) .k-water{--kc:#6399ee;--ks:color-mix(in srgb,#6399ee 20%,var(--surface));--ki:#bcd5ff}
+:host([dark]) .k-heat{--kc:#ec5f9b;--ks:color-mix(in srgb,#ec5f9b 18%,var(--surface));--ki:#ffc1dc}
+:host([dark]) .k-oil{--kc:#c79c63;--ks:color-mix(in srgb,#c79c63 18%,var(--surface));--ki:#f0d6b1}
+:host([dark]) .k-other{--kc:#9aa4b2;--ks:color-mix(in srgb,#9aa4b2 18%,var(--surface));--ki:#dfe5ee}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;outline:none}
-button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
-button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
 .ico{flex:none;display:block}
-.lbl{font-size:12px;font-weight:500;color:var(--h-text-2);line-height:1.3}
-.ttl{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
-.h2{font-size:15px;font-weight:600;line-height:1.25}
-.muted{color:var(--h-text-2)}
 .num{font-variant-numeric:tabular-nums}
-::selection{background:color-mix(in srgb,var(--h-accent) 28%,transparent)}
-*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--h-ink) 22%,transparent) transparent}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 8px;background:var(--h-bg)}
-.top .ttl{font-size:20px;font-weight:650;letter-spacing:-.02em;padding-left:8px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.meta{font-size:14px;color:var(--muted)}
+.unit{font-size:max(13px,.5em);font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
+.cents{font-size:max(13px,.6em);font-weight:500;color:var(--muted);letter-spacing:0}
+::selection{background:color-mix(in srgb,var(--focus) 28%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 22%,transparent) transparent}
+.rot180{transform:rotate(180deg)}
+.rot90{transform:rotate(90deg)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;height:56px;padding:0 16px 0 4px;background:var(--ground)}
+.brand{display:flex;align-items:center;gap:10px;padding-left:8px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.brand .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--text);color:var(--surface)}
 .top .spacer{flex:1}
-.wrap{max-width:1240px;margin:0 auto;padding:4px 24px 48px}
-.meters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 18px;scrollbar-width:none}
+.wrap{max-width:1360px;margin:0 auto;padding:8px 32px 56px}
+.meters{display:flex;gap:4px;overflow-x:auto;padding:0 0 20px;scrollbar-width:none}
 .meters::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 12px;border-radius:99px;background:var(--h-surface);font-weight:600;font-size:14px;white-space:nowrap;color:var(--h-text-2);transition:background .15s,color .15s}
-.chip:hover{color:var(--h-ink)}
-.chip.sel{background:var(--h-ink);color:var(--h-surface)}
-.chip.icon-only{padding:0;width:38px;justify-content:center}
-.chip .dotk{width:8px;height:8px;border-radius:50%}
-.grid{display:grid;gap:16px}
-.g-meters{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-.g-kpi{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.g-2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
-.section{margin-top:28px}
-.section > .h2{margin:0 4px 10px}
-.card{background:var(--h-surface);border-radius:var(--h-radius);padding:20px;position:relative;min-width:0}
-.card.tight{padding:16px}
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
-.card-head .sub{margin-top:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;font-weight:600;font-size:14px;background:var(--h-surface-2);color:var(--h-ink);transition:background .15s,transform .12s;white-space:nowrap}
-.btn:hover{background:color-mix(in srgb,var(--h-ink) 10%,var(--h-surface-2))}
+.chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:99px;font-weight:500;font-size:15px;white-space:nowrap;color:var(--muted);transition:background .15s,color .15s}
+.chip:hover{color:var(--text);background:color-mix(in srgb,var(--text) 5%,transparent)}
+.chip.sel{background:var(--surface);color:var(--text)}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--kc,var(--muted))}
+.chip.icon-only{padding:0;width:40px;justify-content:center}
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:4px 0 20px}
+.title-row .who{display:flex;align-items:center;gap:16px;min-width:0}
+h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+.finding{font-size:16px;color:var(--muted);margin-top:6px;max-width:72ch}
+.finding b{color:var(--text);font-weight:600}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin:0 0 var(--gap)}
+.tabs button{height:44px;font-size:15px;font-weight:500;color:var(--muted);position:relative}
+.tabs button:hover{color:var(--text)}
+.tabs button.sel{color:var(--text)}
+.tabs button.sel::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--text)}
+.grid{display:grid;gap:var(--gap);align-items:start}
+.row-3-2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.row-2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.row-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stretch{align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:var(--gap)}
+.section{margin-top:var(--gap)}
+.card{background:var(--surface);border-radius:var(--r-card);padding:var(--pad);min-width:0;position:relative}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.card-title{font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin:0}
+.card-sub{font-size:14px;color:var(--muted);margin-top:2px}
+.tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--ks);color:var(--ki)}
+.tile.lg{width:52px;height:52px;border-radius:16px}
+.tile.sm{width:32px;height:32px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;font-weight:600;font-size:15px;background:var(--field);color:var(--text);transition:background .15s,transform .12s;white-space:nowrap;flex:none}
+.btn:hover{background:var(--field-hover)}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:var(--h-ink);color:var(--h-surface)}
-.btn.primary:hover{background:color-mix(in srgb,var(--h-ink) 86%,var(--h-surface))}
-.btn.danger{background:var(--bad-bg);color:var(--bad)}
-.btn.sm{height:34px;padding:0 12px;font-size:13px}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.primary:hover{background:color-mix(in srgb,var(--primary) 86%,var(--surface))}
+.btn.danger{background:transparent;color:var(--negative);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--negative) 45%,transparent)}
+.btn.danger:hover{background:color-mix(in srgb,var(--negative) 8%,transparent)}
+.btn.sm{height:34px;padding:0 13px;font-size:14px}
 .btn.ghost{background:transparent}
-.btn.ghost:hover{background:var(--h-surface-2)}
-.ibtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--h-text-2);transition:background .15s,color .15s;flex:none}
-.ibtn:hover{background:var(--h-surface-2);color:var(--h-ink)}
-.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--h-surface-2);color:var(--h-text-2)}
-.pill.good{background:var(--good-bg);color:var(--good)}
-.pill.bad{background:var(--bad-bg);color:var(--bad)}
-.pill.warn{background:var(--warn-bg);color:var(--warn)}
-.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:21px;background:var(--h-surface-2)}
-.seg button{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--h-text-2);transition:background .15s,color .15s;white-space:nowrap}
-.seg button:hover{color:var(--h-ink)}
-.seg button.sel{background:var(--h-surface);color:var(--h-ink);box-shadow:0 1px 3px rgba(10,10,14,.12)}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field > .lbl{padding-left:2px}
+.btn.ghost:hover{background:var(--field)}
+.ibtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:background .15s,color .15s;flex:none}
+.ibtn:hover{background:var(--field);color:var(--text)}
+.ibtn.sm{width:30px;height:30px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;flex:none;background:var(--pill-neutral-bg);color:var(--pill-neutral-ink)}
+.pill.good{background:var(--pill-positive-bg);color:var(--pill-positive-ink)}
+.pill.bad{background:var(--pill-negative-bg);color:var(--pill-negative-ink)}
+.pill.warn{background:var(--pill-warning-bg);color:var(--pill-warning-ink)}
+.pill.kind{background:var(--ks);color:var(--ki)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:99px;background:var(--field);align-self:flex-start}
+.seg button{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border-radius:99px;font-size:14px;font-weight:500;color:var(--muted);transition:background .15s,color .15s;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button.sel{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(10,10,14,.14)}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field > .lbl{font-size:14px;font-weight:500}
 .field > .seg,.field > .stepper{align-self:flex-start}
-.input{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:var(--h-radius-xs);background:var(--h-surface-2);transition:box-shadow .15s;min-width:0}
-.input:focus-within{box-shadow:inset 0 0 0 2px var(--h-accent)}
-.input input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--h-ink);outline:none;height:100%;font-variant-numeric:tabular-nums}
-.input input::placeholder,.textarea::placeholder{color:var(--h-muted)}
-.input .suffix{color:var(--h-text-2);font-size:13px;white-space:nowrap}
-.input.big{height:56px}
-.input.big input{font-size:24px;font-weight:600;letter-spacing:-.02em}
-.input.invalid{box-shadow:inset 0 0 0 2px var(--bad)}
-button.input{width:100%;text-align:left;font-weight:500;cursor:pointer}
-button.input:hover{background:color-mix(in srgb,var(--h-ink) 7%,var(--h-surface-2))}
-button.input .ico{color:var(--h-text-2)}
-.textarea{width:100%;min-height:132px;resize:vertical;border:0;border-radius:var(--h-radius-xs);background:var(--h-surface-2);padding:12px 14px;font:inherit;font-variant-numeric:tabular-nums;color:var(--h-ink);outline:none;line-height:1.6}
-.textarea:focus{box-shadow:inset 0 0 0 2px var(--h-accent)}
+.lbl{font-size:14px;font-weight:500;color:var(--text)}
+.input{display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 14px;border-radius:var(--r-inner);background:var(--field);box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .15s,background .15s;min-width:0}
+.input:hover{background:var(--field-hover)}
+.input:focus-within{box-shadow:inset 0 0 0 2px var(--focus)}
+.input input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--text);outline:none;height:100%;font-variant-numeric:tabular-nums}
+.input input::placeholder,.textarea::placeholder{color:var(--muted);opacity:.8}
+.input .suffix{color:var(--muted);font-size:14px;white-space:nowrap;padding-right:8px}
+.input .ibtn{width:32px;height:32px}
+.input.big{height:60px}
+.input.big input{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.input.invalid{box-shadow:inset 0 0 0 2px var(--negative)}
+button.input{width:100%;text-align:left;font-weight:500;cursor:pointer;padding-right:14px}
+button.input .ico{color:var(--muted)}
+button.input .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.textarea{width:100%;min-height:140px;resize:vertical;border:0;border-radius:var(--r-inner);background:var(--field);box-shadow:inset 0 0 0 1px var(--border);padding:12px 14px;font:inherit;font-variant-numeric:tabular-nums;color:var(--text);outline:none;line-height:1.6}
+.textarea:focus{box-shadow:inset 0 0 0 2px var(--focus)}
 .row{display:flex;align-items:center;gap:12px}
 .row.wrap-ok{flex-wrap:wrap}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px 14px}
-.switch{width:44px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--h-ink) 16%,transparent);position:relative;transition:background .2s;flex:none}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s ease-out}
-.switch.on{background:var(--h-accent)}
-.switch.on::after{transform:translateX(18px)}
-.stepper{display:inline-flex;align-items:center;gap:2px;height:44px;padding:4px;border-radius:var(--h-radius-xs);background:var(--h-surface-2)}
-.stepper button{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;color:var(--h-text-2)}
-.stepper button:hover{background:var(--h-surface);color:var(--h-ink)}
-.stepper .sv{min-width:64px;text-align:center;font-weight:600}
+.row.between{justify-content:space-between}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.switch{width:40px;height:24px;border-radius:99px;background:var(--control);position:relative;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s ease-out}
+.switch.on{background:var(--positive)}
+.switch.on::after{transform:translateX(16px)}
+.stepper{display:inline-flex;align-items:center;gap:2px;height:42px;padding:4px;border-radius:var(--r-inner);background:var(--field);box-shadow:inset 0 0 0 1px var(--border)}
+.stepper button{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.stepper button:hover{background:var(--surface);color:var(--text)}
+.stepper .sv{min-width:84px;text-align:center;font-weight:600;font-size:15px}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--h-ink);background:color-mix(in srgb,var(--kc) 22%,var(--h-surface))}
-.badge.sm{width:32px;height:32px;border-radius:10px}
-.meter-card{display:flex;flex-direction:column;gap:18px;cursor:pointer;transition:transform .15s}
-.meter-card:hover{transform:translateY(-1px)}
-.mc-head{display:flex;align-items:center;gap:12px}
-.mc-head .grow{flex:1;min-width:0}
-.mc-head .ttl,.mc-head .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.big{font-size:34px;font-weight:650;letter-spacing:-.035em;line-height:1}
-.big.md{font-size:26px}
-.figure{display:flex;flex-direction:column;gap:6px}
-.figure .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.mini .v{font-size:15px;font-weight:600;margin-top:3px;white-space:nowrap}
-.progress{display:flex;flex-direction:column;gap:6px}
-.bar-track{height:8px;border-radius:99px;background:var(--h-surface-2);overflow:hidden}
-.bar-fill{height:100%;border-radius:99px;background:var(--h-ink)}
-.progress .ends{display:flex;justify-content:space-between}
-.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 24px;text-align:center}
-.empty .badge{width:64px;height:64px;border-radius:20px}
-.kpi{display:flex;flex-direction:column;gap:10px}
-.kpi .sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.vs{display:flex;flex-direction:column;gap:8px;margin-top:2px}
-.vs .vrow{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center}
-.vs .bar-track{height:10px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px}
-.legend .it{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--h-text-2)}
+.toggle-row .t{font-size:15px;font-weight:500}
+.figure{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.figure.md{font-size:32px}
+.figure.sm{font-size:24px}
+.figure.good{color:var(--positive)}
+.figure.bad{color:var(--negative)}
+.figline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.facts .k{font-size:14px;color:var(--muted)}
+.facts .v{font-size:17px;font-weight:600;margin-top:4px;white-space:nowrap}
+.facts .s{font-size:13px;color:var(--muted);margin-top:2px}
+.kv{display:flex;flex-direction:column;background:var(--well);border-radius:var(--r-inner);padding:6px 14px}
+.kv .it{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;font-size:15px}
+.kv .it span:first-child{color:var(--muted)}
+.kv .it b{font-weight:600}
+.kv .it + .it{border-top:1px solid var(--rule)}
+.settle{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.settle .track{position:relative;height:14px;border-radius:99px;background:var(--well);overflow:hidden}
+.settle .seg-paid{position:absolute;top:0;bottom:0;left:0;background:var(--text);border-radius:99px 0 0 99px}
+.settle .seg-due{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--text) 26%,var(--surface))}
+.settle .seg-gap{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--negative) 0 3px,transparent 3px 7px);opacity:.75}
+.settle .seg-extra{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--positive) 35%,var(--surface))}
+.settle .tick{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--kc)}
+.settle .ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.settle .ends b{color:var(--text);font-weight:600}
+.settle .legend{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend .it{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);white-space:nowrap}
 .key{width:10px;height:10px;border-radius:3px;flex:none}
-.key.line{height:3px;border-radius:2px;width:14px}
-.key.est{opacity:.4}
-.chart-slot{min-height:180px;position:relative}
-svg.chart{display:block;overflow:visible;touch-action:pan-y}
-svg.chart .grid{stroke:var(--h-line);stroke-width:1}
-svg.chart .tick{fill:var(--h-text-2);font-size:11px;font-weight:500}
+.key.line{height:3px;width:16px;border-radius:2px}
+.key.dash{height:0;width:16px;border-top:2px dashed var(--kc);border-radius:0;background:none!important}
+.key.pale{opacity:.4}
+.key.hatch{background:repeating-linear-gradient(135deg,var(--negative) 0 2px,transparent 2px 4px)!important}
+.progress{display:flex;flex-direction:column;gap:6px}
+.bar-track{height:6px;border-radius:99px;background:var(--well);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--text)}
+.notice{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r-card);background:var(--ks);color:var(--ki);margin-bottom:var(--gap)}
+.notice{flex-wrap:wrap}
+.notice .grow{flex:1 1 240px;min-width:0}
+.notice b{font-weight:600}
+.notice .figure{color:inherit;font-size:26px}
+.warnbox{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:var(--r-inner);background:var(--pill-warning-bg);color:var(--pill-warning-ink);font-size:15px;font-weight:500;margin-bottom:var(--gap)}
+.meter-card{display:flex;flex-direction:column;gap:20px;cursor:pointer;transition:box-shadow .15s}
+.meter-card:hover{box-shadow:0 0 0 1px var(--border)}
+.mc-head{display:flex;align-items:center;gap:14px}
+.mc-head .grow{flex:1;min-width:0}
+.mc-head .name{font-size:18px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-head .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding-top:16px;border-top:1px solid var(--rule)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px;text-align:center}
+.empty .t{font-size:18px;font-weight:600}
+.chart-slot{min-height:200px;position:relative}
+svg.chart{display:block;overflow:visible;touch-action:pan-y;font-family:var(--font)}
+svg.chart .grid{stroke:var(--grid);stroke-width:1;shape-rendering:crispEdges}
+svg.chart .base{stroke:color-mix(in srgb,var(--text) 22%,var(--surface));stroke-width:1;shape-rendering:crispEdges}
+svg.chart .tick{fill:var(--muted);font-size:12px;font-weight:500}
+svg.chart .endlbl{font-size:12px;font-weight:600;fill:var(--text)}
+svg.chart .endlbl.sub{font-weight:500;fill:var(--muted)}
+svg.chart .ann{font-size:12px;font-weight:500;fill:var(--muted)}
 svg.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-svg.chart .ln.faint{stroke-width:1.5;opacity:.9}
-svg.chart .ln.dash{stroke-dasharray:4 5;opacity:.85}
-svg.chart .area{opacity:.1}
-svg.chart .dot{stroke:var(--h-surface);stroke-width:2}
-svg.chart .bar.est{opacity:.38}
-svg.chart .cross,svg.chart .marker{stroke:color-mix(in srgb,var(--h-ink) 35%,transparent);stroke-width:1}
-svg.chart .bandhl{fill:color-mix(in srgb,var(--h-ink) 5%,transparent)}
-.tooltip{position:fixed;left:0;top:0;z-index:30;pointer-events:none;background:var(--h-surface);color:var(--h-ink);border-radius:12px;padding:10px 12px;box-shadow:var(--h-float);min-width:170px;font-size:13px}
-.tt-title{font-weight:600;margin-bottom:6px}
-.tt-row{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;line-height:1.7}
+svg.chart .ln.thin{stroke-width:1.5}
+svg.chart .ln.dash{stroke-dasharray:5 5}
+svg.chart .area{opacity:.12}
+svg.chart .dot{stroke:var(--surface);stroke-width:2}
+svg.chart .bar.est{opacity:.45}
+svg.chart .cross{stroke:color-mix(in srgb,var(--text) 40%,transparent);stroke-width:1}
+svg.chart .marker{stroke:color-mix(in srgb,var(--text) 45%,transparent);stroke-width:1;stroke-dasharray:3 3}
+svg.chart .bandhl{fill:color-mix(in srgb,var(--text) 5%,transparent)}
+.tooltip{position:fixed;left:0;top:0;z-index:30;pointer-events:none;background:var(--surface);color:var(--text);border-radius:12px;padding:10px 12px;box-shadow:var(--float);min-width:180px;font-size:14px}
+.tt-title{font-weight:600;margin-bottom:4px}
+.tt-row{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;line-height:1.75}
 .tt-row .key{width:10px;height:10px}
 .tt-row .key.none{background:transparent}
 .tt-row.est .key{opacity:.4}
-.tt-l{color:var(--h-text-2)}
+.tt-l{color:var(--muted)}
 .tt-v{font-weight:600;text-align:right}
-.tt-foot{margin-top:6px;color:var(--h-text-2);font-size:12px}
-.split{display:flex;height:14px;gap:2px;border-radius:99px;overflow:hidden;margin:4px 0 14px}
-.split > div{height:100%}
-.split-list{display:grid;gap:2px}
-.split-list .it{display:grid;grid-template-columns:10px 1fr auto 52px;gap:10px;align-items:center;min-height:30px}
-.split-list .it span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-foot{margin-top:4px;color:var(--muted);font-size:13px}
+.barlist{display:flex;flex-direction:column;gap:14px}
+.barlist .it{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.barlist .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.barlist .val{font-size:15px;font-weight:600;text-align:right}
+.barlist .val .muted{font-weight:500;font-size:13px;margin-left:6px}
+.barlist .bar{grid-column:1/-1;height:4px;border-radius:99px;background:var(--well)}
+.barlist .bar > i{display:block;height:100%;border-radius:99px;background:var(--past)}
+.barlist .it.top .bar > i{background:var(--kc)}
+.plist{display:flex;flex-direction:column}
+.plist .it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0}
+.plist .it + .it{border-top:1px solid var(--rule)}
+.plist .l1{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.plist .l2{font-size:13px;color:var(--muted)}
+.plist .r1{font-size:15px;font-weight:600;text-align:right}
+.plist .r2{font-size:13px;color:var(--muted);text-align:right}
+.signed.good{color:var(--positive)} .signed.bad{color:var(--negative)}
 .table{width:100%;border-collapse:collapse}
-.table th{font-size:12px;font-weight:500;color:var(--h-text-2);text-align:left;padding:0 10px 8px}
-.table td{padding:0 10px;height:46px;border-top:1px solid var(--h-line);white-space:nowrap}
+.table th{font-size:13px;font-weight:500;color:var(--muted);text-align:left;padding:0 12px 10px}
+.table td{padding:0 12px;height:52px;border-top:1px solid var(--rule);white-space:nowrap;font-size:15px}
 .table .r{text-align:right}
-.table tr.cur td{font-weight:600}
-.table td.note{white-space:normal;color:var(--h-text-2);max-width:260px}
+.table td.note{white-space:normal;color:var(--muted);max-width:280px}
 .table td.act{width:84px;text-align:right}
 .table td.act .row{gap:2px;justify-content:flex-end}
-.table tr:hover td.act .ibtn{color:var(--h-ink)}
-.scroll-x{overflow-x:auto;margin:0 -10px}
-.signed.good{color:var(--good)} .signed.bad{color:var(--bad)}
-.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px;align-items:start}
-.settings .card{display:flex;flex-direction:column;gap:18px}
-.tariff{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--h-surface-2) 55%,var(--h-surface))}
-.tariff .head{display:flex;align-items:center;justify-content:space-between}
+.table tr:hover td{background:color-mix(in srgb,var(--text) 2.5%,transparent)}
+.scroll-x{overflow-x:auto;margin:0 -12px}
+.set-row{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:32px;padding:32px 0;border-top:1px solid var(--rule)}
+.set-row:first-child{border-top:0;padding-top:8px}
+.set-row .about .t{font-size:18px;font-weight:600;margin-top:6px}
+.set-row .about .d{font-size:14px;color:var(--muted);margin-top:6px;max-width:40ch}
+.set-row .panel{background:var(--surface);border-radius:var(--r-card);padding:var(--pad);display:flex;flex-direction:column;gap:20px;min-width:0}
+.tariff{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:14px;background:var(--well)}
+.tariff .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.echip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 12px;border-radius:99px;background:var(--h-surface-2);font-size:13px;font-weight:500;max-width:100%}
+.echip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 12px;border-radius:99px;background:var(--field);font-size:14px;font-weight:500;max-width:100%}
 .echip > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.echip .ibtn{width:26px;height:26px}
-.echip.off{opacity:.5;text-decoration:line-through}
-.savebar{position:sticky;bottom:16px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:10px 10px 10px 20px;border-radius:99px;background:var(--h-ink);color:var(--h-surface);box-shadow:var(--h-float)}
-.savebar .btn{background:color-mix(in srgb,var(--h-surface) 14%,transparent);color:var(--h-surface)}
-.savebar .btn.primary{background:var(--h-surface);color:var(--h-ink)}
-.warnbox{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--warn-bg);color:var(--warn);font-weight:500;margin-bottom:16px}
-.scrim{position:fixed;inset:0;z-index:20;background:rgba(10,10,14,.38);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .15s ease-out}
-.dialog{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--h-surface);border-radius:24px;padding:22px;box-shadow:var(--h-float);display:flex;flex-direction:column;gap:18px;animation:rise .18s ease-out}
+.echip .ibtn{width:28px;height:28px}
+.echip.off{background:transparent;box-shadow:inset 0 0 0 1px var(--border);color:var(--muted)}
+.echip.off > span{text-decoration:line-through}
+.subhead{font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.savebar{position:sticky;bottom:16px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding:10px 10px 10px 22px;border-radius:99px;background:var(--primary);color:var(--on-primary);box-shadow:var(--float)}
+.savebar .btn{background:color-mix(in srgb,var(--on-primary) 14%,transparent);color:var(--on-primary)}
+.savebar .btn.primary{background:var(--on-primary);color:var(--primary)}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(10,10,14,.42);display:flex;align-items:center;justify-content:center;padding:16px}
+.scrim.anim{animation:fade .15s ease-out}
+.scrim.anim .dialog{animation:rise .18s ease-out}
+.dialog{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border-radius:24px;padding:24px;box-shadow:var(--float);display:flex;flex-direction:column;gap:18px}
 .dialog.wide{width:min(560px,100%)}
 .dialog .dh{display:flex;align-items:center;gap:12px}
-.dialog .dh .grow{flex:1;min-width:0}
+.dialog .dh .grow{flex:1;min-width:0;font-size:18px;font-weight:600}
 .dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
-.ref{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--h-surface-2)}
-.list{display:flex;flex-direction:column;gap:2px;max-height:380px;overflow:auto;margin:0 -6px}
-.list button{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 10px;border-radius:12px;text-align:left}
-.list button:hover{background:var(--h-surface-2)}
+.ref{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--r-inner);background:var(--well);font-size:15px}
+.list{display:flex;flex-direction:column;gap:2px;max-height:min(420px,55vh);overflow:auto;margin:0 -8px}
+.list button{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 10px;border-radius:12px;text-align:left}
+.list button:hover{background:var(--field)}
 .list button .grow{flex:1;min-width:0}
 .list button .grow > div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.check{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--h-surface-2);color:transparent;flex:none;transition:background .15s}
-.check.on{background:var(--h-accent);color:#fff}
-.pop{position:fixed;z-index:25;background:var(--h-surface);border-radius:18px;padding:14px;box-shadow:var(--h-float);width:292px;animation:rise .14s ease-out}
+.list .sub{font-size:13px;color:var(--muted)}
+.check{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--control);color:transparent;flex:none;transition:background .15s}
+.check.on{background:var(--text);box-shadow:none;color:var(--surface)}
+.pop{position:fixed;z-index:25;background:var(--surface);border-radius:18px;padding:14px;box-shadow:var(--float);width:300px}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-title{height:36px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}
+.cal-title:hover{background:var(--field)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.cal .wd{font-size:11px;color:var(--h-text-2);text-align:center;height:24px;line-height:24px}
-.cal button{height:36px;border-radius:10px;font-weight:500;font-size:13px}
-.cal button:hover{background:var(--h-surface-2)}
-.cal button.out{color:var(--h-muted)}
-.cal button.today{box-shadow:inset 0 0 0 1.5px var(--h-line)}
-.cal button.sel{background:var(--h-ink);color:var(--h-surface)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:var(--h-ink);color:var(--h-surface);padding:0 18px;height:44px;display:flex;align-items:center;gap:10px;border-radius:99px;font-weight:600;box-shadow:var(--h-float);animation:rise .18s ease-out}
-.toast.bad{background:var(--bad);color:#fff}
-.rot180{transform:rotate(180deg)}
-.rot90{transform:rotate(90deg)}
+.cal.months{grid-template-columns:repeat(3,1fr);gap:6px}
+.cal .wd{font-size:12px;color:var(--muted);text-align:center;height:26px;line-height:26px}
+.cal button{height:36px;border-radius:10px;font-weight:500;font-size:14px}
+.cal.months button{height:48px}
+.cal button:hover{background:var(--field)}
+.cal button.out{color:var(--muted);opacity:.6}
+.cal button.today{box-shadow:inset 0 0 0 1.5px var(--border)}
+.cal button.sel{background:var(--text);color:var(--surface)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:var(--primary);color:var(--on-primary);padding:0 18px;height:44px;display:flex;align-items:center;gap:10px;border-radius:99px;font-weight:600;box-shadow:var(--float)}
+.toast.bad{background:var(--negative);color:#fff}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.toast{animation:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:720px){
-.wrap{padding:4px 12px 40px}
-.g-2,.settings{grid-template-columns:1fr}
-.g-meters{grid-template-columns:1fr}
-.g-kpi{grid-template-columns:1fr 1fr;gap:10px}
-.g-kpi > .card:first-child{grid-column:1/-1}
-.g-kpi .big.md{font-size:22px}
-.g-kpi .card{padding:14px}
-.card{padding:16px}
-.big{font-size:30px}
-.top{padding-right:8px}
-.hide-narrow{display:none}
+@media (max-width:1100px){
+.row-3-2,.row-2-1{grid-template-columns:minmax(0,1fr)}
+.set-row{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (max-width:760px){
+:host{--gap:16px;--pad:18px}
+.wrap{padding:4px 16px 40px}
+.row-2{grid-template-columns:minmax(0,1fr)}
+h1{font-size:24px}
+.figure{font-size:32px}
+.title-row{flex-direction:column;align-items:stretch}
+.title-row > .btn{align-self:flex-start}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs{gap:18px}
+.card-head{flex-direction:column;gap:10px}
+.card-head > .pill{align-self:flex-start}
 }
 `;
-const PERIOD_COLORS = ["var(--s1)", "var(--s2)", "var(--s3)"];
-const SOURCE_COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--s6)", "var(--s7)"];
 const UNIT_CLASS = { kWh: "energy", Wh: "energy", MWh: "energy", "m³": "volume", L: "volume" };
 const DEVICE_CLASS_FOR = { energy: ["energy"], volume: ["gas", "water", "volume"] };
+const HUE = "var(--kc)";
 class HearthEnergyPanel extends HTMLElement {
 constructor() {
 super();
 this.attachShadow({ mode: "open" });
-this.s = { view: "all", tab: "overview", metric: "consumption", bulk: "", draft: null, dirty: false, dialog: null, pop: null, toast: null };
+this.s = { view: "all", tab: "overview", metric: "consumption", bulk: "", draft: null, dirty: false, dialog: null, pop: null, toast: null, cands: null };
 this.data = null;
 this._width = 0;
 }
@@ -815,11 +1009,14 @@ _init() {
 const lang = (this._hass.locale?.language || this._hass.language || "en").split("-")[0];
 this.lang = STRINGS[lang] ? lang : "en";
 this.fmt = new Fmt(this._hass.locale?.language || this.lang, this._hass.config?.currency || "EUR");
+if (!document.getElementById("hearth-font")) {
 const font = document.createElement("style");
+font.id = "hearth-font";
 font.textContent = `@font-face{font-family:"Hearth Sans";src:url(data:font/woff2;base64,${HEARTH_FONT_B64}) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}`;
-if (!document.getElementById("hearth-font")) { font.id = "hearth-font"; document.head.appendChild(font); }
+document.head.appendChild(font);
+}
 this.shadowRoot.innerHTML = `<style>${PANEL_CSS}</style>
-<div class="top"><ha-menu-button></ha-menu-button><div class="ttl">${esc(this.t("title"))}</div><div class="spacer"></div></div>
+<div class="top"><ha-menu-button></ha-menu-button><div class="brand"><span class="mark">${ico("zap", 16)}</span>${esc(this.t("title"))}</div><div class="spacer"></div></div>
 <div class="wrap"><nav class="meters"></nav><main></main></div>
 <div class="tooltip" hidden></div><div class="layer"></div>`;
 const mb = this.shadowRoot.querySelector("ha-menu-button");
@@ -827,8 +1024,9 @@ mb.hass = this._hass; mb.narrow = this.narrow;
 this._readUrl();
 this.shadowRoot.addEventListener("click", (e) => this._onClick(e));
 this.shadowRoot.addEventListener("input", (e) => this._onInput(e));
+this.shadowRoot.addEventListener("change", (e) => this._onChange(e));
 this.shadowRoot.addEventListener("keydown", (e) => this._onKey(e));
-window.addEventListener("location-changed", () => { this._readUrl(); this.render(); });
+window.addEventListener("location-changed", () => { if (this.isConnected) { this._readUrl(); this.render(); } });
 this.render();
 this._subscribe();
 this.connectedCallback();
@@ -848,8 +1046,9 @@ if (this._unsub) { Promise.resolve(this._unsub).then((u) => u && u()).catch(() =
 _onData(payload) {
 this.data = payload;
 this.fmt.currency = payload.currency || this.fmt.currency;
-if (this.s.view !== "all" && this.s.view !== "new" && !this.meter(this.s.view)) this.s.view = "all";
-if (this.s.tab === "settings" && this.s.dirty) { this.renderNav(); return; }
+if (!["all", "new"].includes(this.s.view) && !this.meter(this.s.view)) this.s.view = "all";
+if ((this.s.tab === "settings" || this.s.view === "new") && this.s.dirty) { this.renderNav(); return; }
+if (this.s.view === "new") return;
 this.render();
 }
 t(key, vars) {
@@ -866,22 +1065,27 @@ if (m.kind === "gas" && m.unit === "m³") return "kWh";
 if (m.unit === "L" && m.kind === "water") return "m³";
 return m.unit;
 }
-priceInCent(m) { return this.billingUnit(m) === "kWh"; }
-entityName(id) {
-const st = this._hass.states[id];
-return st?.attributes?.friendly_name || id;
-}
+entityName(id) { return this._hass.states[id]?.attributes?.friendly_name || id; }
 areaOf(id) {
 const reg = this._hass.entities?.[id];
 const areaId = reg?.area_id || (reg?.device_id && this._hass.devices?.[reg.device_id]?.area_id);
 return areaId ? this._hass.areas?.[areaId]?.name || areaId : "";
 }
 q(sel) { return this.shadowRoot.querySelector(sel); }
+dayAfter(iso) { const d = parseIso(iso); d.setDate(d.getDate() + 1); return isoDate(d); }
+relDay(iso) {
+const n = daysBetween(parseIso(iso), new Date());
+if (n <= 0) return this.t("today").toLowerCase();
+if (n === 1) return this.t("yesterday").toLowerCase();
+return this.t("days_ago", { n });
+}
+qty(v, unit, cls = "") { return `<span class="num ${cls}">${this.fmt.auto(v)}</span><span class="unit">${esc(unit)}</span>`; }
 _readUrl() {
 const base = this._panel?.url_path || "hearth-energy";
 const parts = location.pathname.split("/").filter(Boolean);
 const i = parts.indexOf(base);
-const [view, tab] = i >= 0 ? parts.slice(i + 1) : [];
+if (i < 0) return;
+const [view, tab] = parts.slice(i + 1);
 this.s.view = view || "all";
 this.s.tab = ["overview", "readings", "settings"].includes(tab) ? tab : "overview";
 }
@@ -889,7 +1093,7 @@ _writeUrl() {
 const base = this._panel?.url_path || "hearth-energy";
 let p = `/${base}`;
 if (this.s.view !== "all") p += `/${this.s.view}`;
-if (this.s.view !== "all" && this.s.tab !== "overview") p += `/${this.s.tab}`;
+if (!["all", "new"].includes(this.s.view) && this.s.tab !== "overview") p += `/${this.s.tab}`;
 if (location.pathname !== p) history.replaceState(history.state, "", p);
 }
 go(view, tab = "overview") {
@@ -898,11 +1102,12 @@ this.s.tab = tab;
 this.s.dirty = false;
 this.s.draft = null;
 this.s.bulk = "";
+this.s.cands = null;
 if (view === "new") { this.s.tab = "settings"; this.s.draft = this.newDraft(); }
 else if (tab === "settings") this.s.draft = this.toDraft(this.meter(view));
 this._writeUrl();
 this.render();
-this.q(".wrap")?.scrollIntoView?.({ block: "start" });
+window.scrollTo?.(0, 0);
 }
 toast(text, bad = false) {
 this.s.toast = { text, bad };
@@ -919,92 +1124,110 @@ throw err;
 }
 }
 render() {
-if (!this.shadowRoot.querySelector("main")) return;
-this.renderNav();
 const main = this.q("main");
-if (!this.data) main.innerHTML = `<div class="empty muted">${esc(this.t("loading"))}</div>`;
-else if (this.data.loaded === false) main.innerHTML = `<div class="empty muted">${esc(this.data.error || this.t("not_loaded"))}</div>`;
+if (!main) return;
+this.renderNav();
+if (!this.data) main.innerHTML = `<div class="card empty muted">${esc(this.t("loading"))}</div>`;
+else if (this.data.loaded === false) main.innerHTML = `<div class="card empty muted">${esc(this.data.error || this.t("not_loaded"))}</div>`;
 else if (this.s.view === "all") main.innerHTML = this.viewAll();
-else if (this.s.view === "new") main.innerHTML = this.viewSettings(true);
+else if (this.s.view === "new") main.innerHTML = this.viewNew();
 else {
 if (this.s.tab === "settings" && !this.s.draft) this.s.draft = this.toDraft(this.meter(this.s.view));
 main.innerHTML = this.viewMeter();
 }
 this.fillCharts();
 this.renderLayer();
+if (this.s.tab === "settings" && this.s.draft) this.loadCandidates();
 }
 renderNav() {
 const nav = this.q("nav.meters");
 if (!nav) return;
 const meters = this.data?.meters || [];
-const chip = (id, label, icon, kind) =>
-`<button class="chip ${this.s.view === id ? "sel" : ""}" data-act="go" data-view="${id}">${icon ? ico(icon, 16) : ""}${esc(label)}</button>`;
 nav.innerHTML = [
-chip("all", this.t("all"), "layout-dashboard"),
-...meters.map((m) => chip(m.id, m.name, KIND_ICON[m.kind], m.kind)),
-this.isAdmin && this.data?.loaded ? `<button class="chip icon-only ${this.s.view === "new" ? "sel" : ""}" data-act="go" data-view="new" aria-label="${esc(this.t("add_meter"))}">${ico("plus", 18)}</button>` : "",
+`<button class="chip ${this.s.view === "all" ? "sel" : ""}" data-act="go" data-view="all">${ico("layout-dashboard", 17)}${esc(this.t("overview"))}</button>`,
+...meters.map((m) => `<button class="chip k-${m.kind} ${this.s.view === m.id ? "sel" : ""}" data-act="go" data-view="${m.id}"><span class="dot"></span>${esc(m.name)}</button>`),
+this.isAdmin && this.data?.loaded ? `<button class="chip icon-only ${this.s.view === "new" ? "sel" : ""}" data-act="go" data-view="new" aria-label="${esc(this.t("add_meter"))}" title="${esc(this.t("add_meter"))}">${ico("plus", 18)}</button>` : "",
 ].join("");
 }
-viewAll() {
-const meters = this.data.meters || [];
-if (!meters.length) {
-return `<div class="card empty"><div class="badge" style="--kc:var(--k-electricity)">${ico("zap", 28)}</div>
-<div class="ttl">${esc(this.t("no_meters"))}</div>
-${this.isAdmin ? `<button class="btn primary" data-act="go" data-view="new">${ico("plus", 18)}${esc(this.t("add_meter"))}</button>` : ""}</div>`;
-}
-const sums = { balance: 0, cost: 0, payment: 0, n: 0 };
-for (const m of meters) {
-const s = this.result(m.id)?.summary;
-if (!s) continue;
-if (s.balance_forecast != null) { sums.balance += s.balance_forecast; sums.cost += s.cost_forecast; sums.n++; }
-sums.payment += s.monthly_payment || 0;
-}
-const totals = meters.length > 1 && sums.n ? `<div class="grid g-kpi" style="margin-bottom:16px">
-${this.kpiBalance(this.t("total_balance"), sums.balance)}
-<div class="card kpi"><div class="lbl">${esc(this.t("cost_forecast"))}</div><div class="big md">${this.fmt.money(sums.cost)}</div></div>
-<div class="card kpi"><div class="lbl">${esc(this.t("payment"))}</div><div class="big md">${this.fmt.money(sums.payment)}</div><div class="lbl">${esc(this.t("per_month"))}</div></div>
-</div>` : "";
-return `${totals}<div class="grid g-meters">${meters.map((m) => this.meterCard(m)).join("")}</div>`;
+billOf(m, r) {
+const s = r?.summary;
+if (!s) return null;
+const cur = r.periods.find((p) => p.status === "current");
+return { s, cur, last: s.last_period };
 }
 balancePill(v) {
 if (v == null) return "";
 const good = v >= 0;
-return `<span class="pill ${good ? "good" : "bad"}">${ico("arrow-up-right", 13, good ? "" : "rot90")}${esc(this.t(good ? "credit" : "due"))}</span>`;
+return `<span class="pill ${good ? "good" : "bad"}">${esc(this.t(good ? "credit" : "due"))}</span>`;
 }
-kpiBalance(label, v) {
-return `<div class="card kpi"><div class="lbl">${esc(label)}</div>
-<div class="figure"><div class="line"><span class="big md">${v == null ? "-" : this.fmt.signedMoney(v)}</span>${this.balancePill(v)}</div></div></div>`;
+settleBar(cost, paidTotal, paidToDate) {
+if (cost == null) return "";
+const max = Math.max(cost, paidTotal, 1);
+const pct = (v) => `${clamp((v / max) * 100, 0, 100).toFixed(2)}%`;
+const gap = cost > paidTotal ? `<div class="seg-gap" style="left:${pct(paidTotal)};width:${pct(cost - paidTotal)}"></div>` : "";
+return `<div class="settle">
+<div class="track" role="img" aria-label="${esc(this.t("settle_paid", { a: this.fmt.money(paidToDate), b: this.fmt.money(paidTotal) }))}">
+<div class="seg-paid" style="width:${pct(paidToDate)}"></div>
+<div class="seg-due" style="left:${pct(paidToDate)};width:${pct(Math.max(0, paidTotal - paidToDate))}"></div>
+${gap}<div class="tick" style="left:${pct(cost)}"></div>
+</div>
+<div class="ends"><span>${esc(this.t("paid"))} <b>${this.fmt.money(paidToDate)}</b> / ${this.fmt.money(paidTotal)}</span><span>${esc(this.t("cost"))} <b>${this.fmt.money(cost)}</b></span></div>
+</div>`;
+}
+viewAll() {
+const meters = this.data.meters || [];
+if (!meters.length) {
+return `<div class="title-row"><div><h1>${esc(this.t("overview_h1"))}</h1></div></div>
+<div class="card empty"><div class="tile lg k-electricity">${ico("zap", 26)}</div>
+<div class="t">${esc(this.t("no_meters"))}</div>
+${this.isAdmin ? `<button class="btn primary" data-act="go" data-view="new">${ico("plus", 18)}${esc(this.t("add_meter"))}</button>` : ""}</div>`;
+}
+let top = null;
+for (const m of meters) {
+const r = this.result(m.id);
+const s = r?.summary;
+if (!s) continue;
+const cand = s.last_period ? { v: s.last_period.balance, p: s.last_period } : s.balance_forecast != null ? { v: s.balance_forecast, p: r.periods.find((p) => p.status === "current") } : null;
+const score = (c) => (c.v < -0.5 ? 1e9 - c.v : c.v);
+if (cand && (!top || score(cand) > score(top))) top = { ...cand, m };
+}
+const finding = top && Math.abs(top.v) >= 1
+? this.t(top.v < 0 ? "find_due" : "find_credit", { name: `<b>${esc(top.m.name)}</b>`, amount: `<b>${this.fmt.money(Math.abs(top.v))}</b>`, period: this.fmt.periodLabel(top.p) })
+: top ? esc(this.t("find_ok")) : "";
+return `<div class="title-row"><div><h1>${esc(this.t("overview_h1"))}</h1>${finding ? `<div class="finding">${finding}</div>` : ""}</div>
+${this.isAdmin ? `<button class="btn" data-act="go" data-view="new">${ico("plus", 17)}${esc(this.t("add_meter"))}</button>` : ""}</div>
+<div class="grid row-2 stretch">${meters.map((m) => this.meterCard(m)).join("")}</div>`;
 }
 meterCard(m) {
 const r = this.result(m.id);
 const s = r?.summary || {};
+const cur = r?.periods?.find((p) => p.status === "current");
 const due = this.isDue(m, r);
 const last = r?.last_reading;
-return `<article class="card meter-card" data-act="go" data-view="${m.id}" tabindex="0">
+const meta = [m.provider, m.name === this.kindLabel(m.kind) ? "" : this.kindLabel(m.kind)].filter(Boolean).join(", ");
+const hasForecast = s.balance_forecast != null;
+const lp = s.last_period;
+return `<article class="card meter-card k-${m.kind}" data-act="go" data-view="${m.id}" tabindex="0">
 <div class="mc-head">
-<div class="badge" style="--kc:var(--k-${m.kind})">${ico(KIND_ICON[m.kind], 22)}</div>
-<div class="grow"><div class="ttl">${esc(m.name)}</div>
-<div class="lbl">${last ? `${this.fmt.auto(last.value)} ${esc(m.unit)}` : esc(this.kindLabel(m.kind))}</div></div>
+<div class="tile">${ico(KIND_ICON[m.kind], 22)}</div>
+<div class="grow"><div class="name">${esc(m.name)}</div><div class="meta">${esc(meta)}</div></div>
 <button class="btn sm" data-act="read" data-id="${m.id}">${ico("pencil", 15)}${esc(this.t("read_now"))}</button>
 </div>
-<div class="figure">
-<div class="lbl">${esc(this.t("balance"))}</div>
-<div class="line">${s.balance_forecast == null ? `<span class="big muted">-</span><span class="pill">${esc(this.t("need_two"))}</span>` : `<span class="big">${this.fmt.signedMoney(s.balance_forecast)}</span>${this.balancePill(s.balance_forecast)}`}${due ? `<span class="pill warn">${ico("bell", 13)}${esc(this.t("reading_due"))}</span>` : ""}</div>
+${lp ? `<div class="kv"><div class="it"><span>${esc(this.t("last_done", { period: this.fmt.periodLabel(lp) }))}</span><b class="signed ${lp.balance >= 0 ? "good" : "bad"}">${this.fmt.moneyHtml(lp.balance, { signed: true })}</b></div></div>` : ""}
+<div>
+<div class="meta">${cur ? esc(this.t("bill_on", { date: this.fmt.date(this.dayAfter(cur.end)) })) : ""}</div>
+<div class="figline">${hasForecast
+? `<span class="figure ${s.balance_forecast >= 0 ? "good" : "bad"}">${this.fmt.moneyHtml(s.balance_forecast, { signed: true })}</span>${this.balancePill(s.balance_forecast)}`
+: `<span class="figure muted">-</span><span class="pill">${esc(this.t("need_two"))}</span>`}</div>
+${hasForecast ? this.settleBar(s.cost_forecast, s.paid_total, s.paid_to_date) : ""}
 </div>
-${this.progress(s)}
-<div class="mini">
-<div><div class="lbl">${esc(this.t("consumption_so_far"))}</div><div class="v">${this.fmt.auto(s.consumption_to_date)} ${esc(m.unit)}</div></div>
-<div><div class="lbl">${esc(this.t("cost_forecast"))}</div><div class="v">${this.fmt.money(s.cost_forecast)}</div></div>
-<div><div class="lbl">${esc(this.t("paid_so_far"))}</div><div class="v">${this.fmt.money(s.paid_to_date)}</div></div>
+<div class="facts">
+<div><div class="k">${esc(this.t("consumption_so_far"))}</div><div class="v">${this.qty(s.consumption_to_date, m.unit)}</div>${s.vs_last_period != null ? `<div class="s">${esc(this.fmt.pct(s.vs_last_period))} ${esc(this.t("vs_last"))}</div>` : ""}</div>
+<div><div class="k">${esc(this.t("consumption_forecast"))}</div><div class="v">${hasForecast ? this.qty(s.consumption_forecast, m.unit) : "-"}</div></div>
+<div><div class="k">${esc(this.t("payment"))}</div><div class="v">${this.fmt.moneyHtml(s.monthly_payment)}</div>${s.suggested_payment != null && Math.abs(s.suggested_payment - (s.monthly_payment || 0)) >= 1 ? `<div class="s">${esc(this.t("suggested"))} ${this.fmt.money(s.suggested_payment)}</div>` : ""}</div>
 </div>
+<div class="mc-foot"><span>${last ? `${esc(this.t("read_ago", { when: this.relDay(last.ts) }))}, ${this.fmt.auto(last.value)} ${esc(m.unit)}` : esc(this.t("need_two"))}</span>${due ? `<span class="pill warn">${ico("bell", 13)}${esc(this.t("reading_due"))}</span>` : ""}</div>
 </article>`;
-}
-progress(s) {
-if (!s.period_start) return "";
-return `<div class="progress">
-<div class="bar-track"><div class="bar-fill" style="width:${clamp((s.progress || 0) * 100, 0, 100)}%"></div></div>
-<div class="ends lbl"><span>${this.fmt.date(s.period_start)}</span><span>${esc(this.t("day_of", { a: s.elapsed_days, b: s.period_days }))}</span><span>${this.fmt.date(s.period_end)}</span></div>
-</div>`;
 }
 isDue(m, r) {
 const n = Number(m.reading_interval || 0);
@@ -1013,15 +1236,20 @@ return r?.days_since_reading == null || r.days_since_reading >= n;
 }
 viewMeter() {
 const m = this.meter(this.s.view);
-if (!m) return "";
+if (!m) return `<div class="card empty muted">${esc(this.t("loading"))}</div>`;
 const tabs = [["overview", this.t("overview")], ["readings", this.t("readings")], ...(this.isAdmin ? [["settings", this.t("settings")]] : [])];
-const head = `<div class="row wrap-ok" style="justify-content:space-between;margin-bottom:18px">
-<div class="seg">${tabs.map(([k, l]) => `<button class="${this.s.tab === k ? "sel" : ""}" data-act="tab" data-tab="${k}">${esc(l)}</button>`).join("")}</div>
+const meta = [m.provider, m.number ? `${this.t("number")} ${m.number}` : "", this.kindLabel(m.kind)].filter(Boolean);
+const head = `<div class="title-row k-${m.kind}">
+<div class="who"><div class="tile lg">${ico(KIND_ICON[m.kind], 24)}</div>
+<div><h1>${esc(m.name)}</h1><div class="row wrap-ok meta" style="gap:4px 16px;margin-top:4px">${meta.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div></div>
 <button class="btn primary" data-act="read" data-id="${m.id}">${ico("pencil", 16)}${esc(this.t("read_now"))}</button>
-</div>`;
-if (this.s.tab === "readings") return head + this.viewReadings(m);
-if (this.s.tab === "settings") return head + this.viewSettings(false);
-return head + this.viewOverview(m);
+</div>
+<div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${this.s.tab === k}" class="${this.s.tab === k ? "sel" : ""}" data-act="tab" data-tab="${k}">${esc(l)}</button>`).join("")}</div>`;
+let body;
+if (this.s.tab === "readings") body = this.viewReadings(m);
+else if (this.s.tab === "settings") body = this.viewSettings(false);
+else body = this.viewOverview(m);
+return `<div class="k-${m.kind}">${head}${body}</div>`;
 }
 viewOverview(m) {
 const r = this.result(m.id);
@@ -1029,57 +1257,77 @@ if (!r) return `<div class="card empty muted">${esc(this.t("loading"))}</div>`;
 const s = r.summary;
 const warn = this.warnings(r);
 if ((r.readings || []).length < 2) {
-return `${warn}<div class="card empty"><div class="badge" style="--kc:var(--k-${m.kind})">${ico(KIND_ICON[m.kind], 28)}</div>
-<div class="ttl">${esc(this.t("need_two"))}</div>
+return `${warn}<div class="card empty"><div class="tile lg">${ico(KIND_ICON[m.kind], 26)}</div>
+<div class="t">${esc(this.t("need_two"))}</div>
 <button class="btn primary" data-act="read" data-id="${m.id}">${ico("pencil", 16)}${esc(this.t("read_now"))}</button></div>`;
 }
+const cur = r.periods.find((p) => p.status === "current");
+const prev = r.periods.find((p) => p.index === -1 && p.has_data);
+const lp = s.last_period;
+const notice = lp ? `<div class="notice">
+<div class="tile" style="background:var(--surface)">${ico("bell", 20)}</div>
+<div class="grow"><b>${esc(this.t("last_done", { period: this.fmt.periodLabel(lp) }))}</b>
+<div class="small" style="margin-top:2px">${esc(this.t("cost"))} ${this.fmt.money(lp.cost_total, 2)}<span style="margin:0 10px"></span>${esc(this.t("payments_total"))} ${this.fmt.money(lp.paid_total, 2)}</div></div>
+<span class="figure">${this.fmt.moneyHtml(lp.balance, { signed: true })}</span>${this.balancePill(lp.balance)}</div>` : "";
+const bal = s.balance_forecast;
+const left = cur.payments.filter((p) => !p.done).length;
+const finding = bal == null ? "" : bal < -0.5
+? this.t("find_meter_due", { amount: this.fmt.money(-bal), pay: this.fmt.money(s.suggested_payment) })
+: this.t("find_meter_credit", { amount: this.fmt.money(bal), pay: this.fmt.money(s.suggested_payment) });
+const billCard = `<section class="card">
+<div class="card-head"><div><h2 class="card-title">${esc(this.t("bill_title", { period: this.fmt.periodLabel(cur) }))}</h2>
+<div class="card-sub">${esc(this.t("bill_on", { date: this.fmt.date(this.dayAfter(cur.end)) }))}</div></div>${this.balancePill(bal)}</div>
+<div class="figure ${bal >= 0 ? "good" : "bad"}">${this.fmt.moneyHtml(bal, { signed: true })}</div>
+${finding ? `<div class="finding" style="margin-top:8px">${esc(finding)}</div>` : ""}
+${this.settleBar(s.cost_forecast, s.paid_total, s.paid_to_date)}
+<div class="kv" style="margin-top:20px">
+<div class="it"><span>${esc(this.t("cost_forecast"))}</span><b class="num">${this.fmt.money(s.cost_forecast, 2)}</b></div>
+<div class="it"><span>${esc(this.t("payments_total"))}</span><b class="num">${this.fmt.money(s.paid_total, 2)}</b></div>
+<div class="it"><span>${esc(this.t("payment"))}</span><b class="num">${this.fmt.money(s.monthly_payment, 2)}${left ? ` <span class="muted" style="font-weight:500">${esc(this.t("payments_left", { n: left }))}</span>` : ""}</b></div>
+<div class="it"><span>${esc(this.t("suggested"))}</span><b class="num">${s.suggested_payment != null ? this.fmt.money(s.suggested_payment, 2) : "-"}</b></div>
+</div>
+</section>`;
 const vs = s.vs_last_period;
-const vsPill = vs == null ? "" : `<span class="pill ${vs > 0.03 ? "bad" : vs < -0.03 ? "good" : ""}">${esc(this.fmt.pct(vs))} ${esc(this.t("vs_last"))}</span>`;
-const paidMax = Math.max(s.cost_forecast || 0, s.paid_total || 0, 1);
-const sugg = s.suggested_payment;
-const kpis = `<div class="grid g-kpi">
-<div class="card kpi"><div class="lbl">${esc(this.t("balance"))}</div>
-<div class="line row wrap-ok" style="gap:10px"><span class="big">${s.balance_forecast == null ? "-" : this.fmt.signedMoney(s.balance_forecast)}</span>${this.balancePill(s.balance_forecast)}</div>
-<div class="vs">
-<div class="vrow"><span class="lbl">${esc(this.t("cost"))}</span><div class="bar-track"><div class="bar-fill" style="width:${((s.cost_forecast || 0) / paidMax) * 100}%;background:var(--s1)"></div></div><span class="num">${this.fmt.money(s.cost_forecast)}</span></div>
-<div class="vrow"><span class="lbl">${esc(this.t("payments_total"))}</span><div class="bar-track"><div class="bar-fill" style="width:${((s.paid_total || 0) / paidMax) * 100}%;background:var(--s2)"></div></div><span class="num">${this.fmt.money(s.paid_total)}</span></div>
+const vsHtml = vs == null ? "" : `<span class="pill ${vs > 0.03 ? "bad" : vs < -0.03 ? "good" : ""}">${esc(this.t("vs_last_full", { pct: this.fmt.pct(vs), period: prev ? this.fmt.periodLabel(prev) : "" }))}</span>`;
+const last = r.last_reading;
+const consCard = `<section class="card" style="display:flex;flex-direction:column">
+<div class="card-head"><div><h2 class="card-title">${esc(this.t("consumption"))}</h2>
+<div class="card-sub">${this.fmt.date(cur.start)} - ${this.fmt.date(cur.end)}</div></div></div>
+<div class="figure md">${this.qty(s.consumption_to_date, m.unit)}</div>
+<div class="finding" style="margin-top:8px">${esc(this.t("forecast_to", { v: `${this.fmt.auto(s.consumption_forecast)} ${m.unit}`, date: this.fmt.date(cur.end) }))}</div>
+${vsHtml ? `<div class="row wrap-ok" style="margin-top:12px">${vsHtml}</div>` : ""}
+<div class="facts" style="margin-top:20px">
+<div><div class="k">${esc(this.t("avg_day"))}</div><div class="v">${this.qty(s.avg_daily, m.unit)}</div></div>
+<div><div class="k">${esc(this.t("last_reading"))}</div><div class="v">${last ? this.qty(last.value, m.unit) : "-"}</div>${last ? `<div class="s">${esc(this.relDay(last.ts))}</div>` : ""}</div>
+<div><div class="k">${esc(prev ? this.fmt.periodLabel(prev) : this.t("prev_period"))}</div><div class="v">${prev ? this.qty(prev.consumption, m.unit) : "-"}</div></div>
 </div>
+<div class="progress" style="margin-top:auto;padding-top:20px">
+<div class="bar-track"><div class="bar-fill" style="width:${clamp((s.progress || 0) * 100, 0, 100)}%;background:${HUE}"></div></div>
+<div class="row between meta"><span>${this.fmt.date(cur.start)}</span><span>${esc(this.t("day_of", { a: s.elapsed_days, b: s.period_days }))}</span><span>${this.fmt.date(cur.end)}</span></div>
 </div>
-<div class="card kpi"><div class="lbl">${esc(this.t("consumption_so_far"))}</div>
-<div class="big md">${this.fmt.auto(s.consumption_to_date)} <span class="lbl">${esc(m.unit)}</span></div>
-<div class="sub">${vsPill}<span class="pill">${this.fmt.auto(s.avg_daily)} ${esc(m.unit)} ${esc(this.t("per_day"))}</span></div>
-</div>
-<div class="card kpi"><div class="lbl">${esc(this.t("consumption_forecast"))}</div>
-<div class="big md">${this.fmt.auto(s.consumption_forecast)} <span class="lbl">${esc(m.unit)}</span></div>
-<div class="sub">${m.factor && m.factor !== 1 && this.billingUnit(m) !== m.unit ? `<span class="pill">${this.fmt.auto(s.billing_consumption_forecast)} ${esc(this.billingUnit(m))}</span>` : ""}<span class="pill">${esc(this.t("cost_so_far"))} ${this.fmt.money(s.cost_to_date)}</span></div>
-</div>
-<div class="card kpi"><div class="lbl">${esc(this.t("payment"))}</div>
-<div class="big md">${this.fmt.money(s.monthly_payment)}</div>
-<div class="sub">${sugg != null ? `<span class="pill ${sugg > (s.monthly_payment || 0) ? "warn" : "good"}">${esc(this.t("suggested"))} ${this.fmt.money(sugg)}</span>` : ""}</div>
-</div>
-</div>`;
-const prog = `<div class="card tight" style="margin-top:16px">${this.progress(s)}</div>`;
+</section>`;
 const periods = this.chartPeriods(r);
+const legendCum = `<div class="legend">${periods.slice(0, 2).map((p) => `<span class="it"><span class="key line" style="background:${p.color}"></span>${esc(p.label)}</span>`).join("")}${periods.length > 2 ? `<span class="it"><span class="key line" style="background:var(--older)"></span>${esc(this.t("prev_period"))}</span>` : ""}<span class="it"><span class="key dash"></span>${esc(this.t("forecast"))}</span></div>`;
 const metricSeg = `<div class="seg">${["consumption", "cost"].map((k) => `<button class="${this.s.metric === k ? "sel" : ""}" data-act="metric" data-metric="${k}">${esc(this.t(k))}</button>`).join("")}</div>`;
-const legendPeriods = `<div class="legend">${periods.map((p) => `<span class="it"><span class="key line" style="background:${p.color}"></span>${esc(p.label)}</span>`).join("")}</div>`;
+const curLbl = this.fmt.periodLabel(cur);
+const prevLbl = prev ? this.fmt.periodLabel(prev) : null;
+const legendMonths = `<div class="legend" style="margin-top:6px"><span class="it"><span class="key" style="background:${HUE}"></span>${esc(curLbl)}</span><span class="it"><span class="key pale" style="background:${HUE}"></span>${esc(this.t("estimated"))}</span>${prevLbl ? `<span class="it"><span class="key" style="background:var(--older)"></span>${esc(prevLbl)}</span>` : ""}</div>`;
 const hasSources = (r.sources || []).length > 0;
-return `${warn}${kpis}${prog}
-<div class="grid g-2 section">
-<div class="card"><div class="card-head"><div><div class="h2">${esc(this.t("ch_cumulative"))}</div><div class="lbl sub">${esc(this.t("ch_cumulative_sub"))}, ${esc(m.unit)}</div></div>${legendPeriods}</div><div class="chart-slot" data-slot="cumulative"></div></div>
-<div class="card"><div class="card-head"><div><div class="h2">${esc(this.t("ch_cost"))}</div><div class="lbl sub">${esc(this.fmt.periodLabel(r.periods.find((p) => p.status === "current")))}</div></div>
-<div class="legend"><span class="it"><span class="key line" style="background:var(--s1)"></span>${esc(this.t("cost"))}</span><span class="it"><span class="key line" style="background:var(--s2)"></span>${esc(this.t("payments_total"))}</span></div></div>
-<div class="chart-slot" data-slot="cost"></div></div>
+const legendDaily = `<div class="legend"><span class="it"><span class="key" style="background:${HUE}"></span>${esc(this.t("actual"))}</span><span class="it"><span class="key pale" style="background:${HUE}"></span>${esc(this.t("estimated_days"))}</span></div>`;
+return `${warn}${notice}
+<div class="grid row-3-2 stretch">${billCard}${consCard}</div>
+<div class="grid row-2-1 stretch section">
+<section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_cumulative"))}</h2><div class="card-sub">${esc(this.t("ch_cumulative_sub"))}, ${esc(m.unit)}</div></div>${legendCum}</div><div class="chart-slot" data-slot="cumulative"></div></section>
+<section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_periods"))}</h2></div></div>${this.periodList(m, r)}</section>
 </div>
-<div class="card section"><div class="card-head"><div><div class="h2">${esc(this.t("ch_months"))}</div>
-<div class="legend" style="margin-top:6px">${periods.slice(0, 3).map((p) => `<span class="it"><span class="key" style="background:${p.color}"></span>${esc(p.label)}</span>`).join("")}<span class="it"><span class="key est" style="background:var(--h-ink)"></span>${esc(this.t("estimated"))}</span></div></div>${metricSeg}</div>
-<div class="chart-slot" data-slot="months"></div></div>
-<div class="grid g-2 section">
-<div class="card"><div class="card-head"><div><div class="h2">${esc(this.t("ch_daily"))}</div><div class="lbl sub">${esc(m.unit)}</div></div>${this.dailyLegend(r)}</div><div class="chart-slot" data-slot="daily"></div></div>
-${hasSources ? `<div class="card"><div class="card-head"><div><div class="h2">${esc(this.t("ch_split"))}</div><div class="lbl sub">${esc(this.fmt.periodLabel(r.periods.find((p) => p.status === "current")))}</div></div></div>${this.splitView(m, r)}</div>`
-: `<div class="card"><div class="card-head"><div><div class="h2">${esc(this.t("ch_forecast"))}</div><div class="lbl sub">${esc(m.unit)}</div></div></div><div class="chart-slot" data-slot="forecast"></div></div>`}
+<section class="card section"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_months"))}</h2>${legendMonths}</div>${metricSeg}</div><div class="chart-slot" data-slot="months"></div></section>
+<div class="grid ${hasSources ? "row-2-1" : ""} stretch section">
+<section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_daily"))}</h2><div class="card-sub">${esc(m.unit)}</div></div>${legendDaily}</div><div class="chart-slot" data-slot="daily"></div></section>
+${hasSources ? `<section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_split"))}</h2><div class="card-sub">${r.split?.start ? `${this.fmt.date(r.split.start)} - ${this.fmt.date(r.split.end)}` : ""}</div></div></div>${this.splitView(m, r)}</section>` : ""}
 </div>
-${hasSources ? `<div class="card section"><div class="card-head"><div><div class="h2">${esc(this.t("ch_forecast"))}</div><div class="lbl sub">${esc(m.unit)}</div></div></div><div class="chart-slot" data-slot="forecast"></div></div>` : ""}
-<div class="card section"><div class="card-head"><div class="h2">${esc(this.t("ch_periods"))}</div></div>${this.periodTable(m, r)}</div>`;
+<section class="card section"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_cost"))}</h2><div class="card-sub">${esc(curLbl)}</div></div>
+<div class="legend"><span class="it"><span class="key line" style="background:${HUE}"></span>${esc(this.t("cost"))}</span><span class="it"><span class="key line" style="background:var(--text)"></span>${esc(this.t("payments_total"))}</span></div></div>
+<div class="chart-slot" data-slot="cost"></div></section>`;
 }
 warnings(r) {
 const codes = new Set((r.warnings || []).map((w) => w.code));
@@ -1090,37 +1338,29 @@ return out.map((t) => `<div class="warnbox">${ico("bell", 18)}<span>${esc(t)}</s
 }
 chartPeriods(r) {
 const list = r.periods.filter((p) => p.status !== "next" && p.has_data).reverse();
-return list.map((p, i) => ({ ...p, color: i < 3 ? PERIOD_COLORS[i] : "var(--s-old)", faint: i >= 3, label: this.fmt.periodLabel(p) }));
-}
-dailyLegend(r) {
-const src = r.sources || [];
-if (!src.length) return `<div class="legend"><span class="it"><span class="key" style="background:var(--s1)"></span>${esc(this.t("actual"))}</span><span class="it"><span class="key est" style="background:var(--s1)"></span>${esc(this.t("estimated"))}</span></div>`;
-return "";
+return list.map((p, i) => ({ ...p, color: i === 0 ? HUE : i === 1 ? "var(--past)" : "var(--older)", thin: i > 0, label: this.fmt.periodLabel(p) }));
 }
 splitView(m, r) {
 const sp = r.split || { total: 0, sources: {}, rest: 0 };
 const total = sp.total || 0;
-const src = r.sources || [];
-const items = src.map((id, i) => ({ id, name: this.entityName(id), v: sp.sources[id] || 0, color: SOURCE_COLORS[i % SOURCE_COLORS.length] }));
-items.push({ id: "_rest", name: this.t("unmetered"), v: sp.rest || 0, color: "var(--s-rest)" });
-const shown = items.filter((x) => x.v > 0);
 if (!total) return `<div class="empty muted">${esc(this.t("no_data"))}</div>`;
-return `<div class="split">${shown.map((x) => `<div style="flex:${x.v};background:${x.color}"></div>`).join("")}</div>
-<div class="split-list">${items.map((x) => `<div class="it"><span class="key" style="background:${x.color}"></span><span>${esc(x.name)}</span><span class="num muted">${this.fmt.auto(x.v)} ${esc(m.unit)}</span><span class="num" style="text-align:right;font-weight:600">${this.fmt.pct(x.v / total, false)}</span></div>`).join("")}</div>`;
+const items = (r.sources || []).map((id) => ({ name: this.entityName(id), v: sp.sources[id] || 0 }));
+items.push({ name: this.t("unmetered"), v: sp.rest || 0, rest: true });
+items.sort((a, b) => b.v - a.v);
+const maxV = Math.max(...items.map((x) => x.v), 1e-9);
+return `<div class="barlist">${items.map((x, i) => `<div class="it ${i === 0 ? "top" : ""}">
+<span class="name ${x.rest ? "muted" : ""}">${esc(x.name)}</span>
+<span class="val num">${this.fmt.auto(x.v)} ${esc(m.unit)}<span class="muted">${this.fmt.pct(x.v / total, false)}</span></span>
+<span class="bar"><i style="width:${(x.v / maxV) * 100}%"></i></span></div>`).join("")}</div>`;
 }
-periodTable(m, r) {
+periodList(m, r) {
 const rows = r.periods.filter((p) => p.has_data).slice().reverse();
-const bal = (p) => `<span class="signed ${p.balance >= 0 ? "good" : "bad"}">${this.fmt.signedMoney(p.balance)}</span>`;
-return `<div class="scroll-x"><table class="table">
-<thead><tr><th>${esc(this.t("period"))}</th><th class="r">${esc(this.t("consumption"))}</th><th class="r">${esc(this.t("avg_day"))}</th><th class="r">${esc(this.t("cost"))}</th><th class="r">${esc(this.t("payments_total"))}</th><th class="r">${esc(this.t("balance"))}</th><th class="r">${esc(this.t("coverage"))}</th></tr></thead>
-<tbody>${rows.map((p) => `<tr class="${p.status === "current" ? "cur" : ""}">
-<td>${esc(this.fmt.periodLabel(p))} ${p.status === "current" ? `<span class="pill">${esc(this.t("current"))}</span>` : p.status === "next" ? `<span class="pill">${esc(this.t("forecast"))}</span>` : ""}</td>
-<td class="r">${this.fmt.auto(p.consumption)} ${esc(m.unit)}</td>
-<td class="r">${this.fmt.auto(p.avg_daily)}</td>
-<td class="r">${this.fmt.money(p.cost_total)}</td>
-<td class="r">${p.paid_total ? this.fmt.money(p.paid_total) : "-"}</td>
-<td class="r">${p.paid_total ? bal(p) : "-"}</td>
-<td class="r">${p.status === "next" ? "-" : this.fmt.pct(p.coverage, false)}</td></tr>`).join("")}</tbody></table></div>`;
+return `<div class="plist">${rows.map((p) => `<div class="it">
+<div class="l1">${esc(this.fmt.periodLabel(p))}${p.status === "current" ? `<span class="pill kind">${esc(this.t("current"))}</span>` : p.status === "next" ? `<span class="pill">${esc(this.t("forecast"))}</span>` : ""}</div>
+<div class="r1">${p.paid_total ? `<span class="signed ${p.balance >= 0 ? "good" : "bad"}">${this.fmt.moneyHtml(p.balance, { signed: true })}</span>` : this.fmt.moneyHtml(p.cost_total)}</div>
+<div class="l2">${this.fmt.auto(p.consumption)} ${esc(m.unit)}, ${this.fmt.auto(p.avg_daily)} ${esc(this.t("per_day"))}${p.status === "past" && p.coverage < 0.95 ? `, ${this.fmt.pct(p.coverage, false)} ${esc(this.t("coverage").toLowerCase())}` : ""}</div>
+<div class="r2">${esc(this.t("cost"))} ${this.fmt.money(p.cost_total)}</div>
+</div>`).join("")}</div>`;
 }
 fillCharts() {
 const slots = this.shadowRoot.querySelectorAll(".chart-slot[data-slot]");
@@ -1130,46 +1370,51 @@ const r = m && this.result(m.id);
 if (!r) return;
 CHARTS.clear();
 slots.forEach((slot) => {
-const w = Math.max(260, Math.floor(slot.clientWidth));
-const fn = { cumulative: this.chCumulative, cost: this.chCost, months: this.chMonths, daily: this.chDaily, forecast: this.chForecast }[slot.dataset.slot];
-slot.innerHTML = fn ? fn.call(this, m, r, w) : "";
+const w = Math.max(280, Math.floor(slot.clientWidth));
+const fn = { cumulative: this.chCumulative, cost: this.chCost, months: this.chMonths, daily: this.chDaily }[slot.dataset.slot];
+try { slot.innerHTML = fn ? fn.call(this, m, r, w) : ""; } catch (err) { slot.innerHTML = `<div class="empty muted">${esc(this.t("no_data"))}</div>`; console.error(err); }
 });
 bindCharts(this.shadowRoot, this.q(".tooltip"));
 }
-monthTicks(startIso, n, months) {
+monthTicks(startIso, n, months, w) {
 const start = parseIso(startIso);
 const out = [];
 const ms = STRINGS[this.lang].months_short;
-for (let k = 0; k < months; k++) {
+const every = w < 520 ? 3 : w < 760 ? 2 : 1;
+for (let k = 0; k < months; k += every) {
 const d = new Date(start.getFullYear(), start.getMonth() + k, 1);
 const i = Math.round((d - new Date(start.getFullYear(), start.getMonth(), start.getDate())) / 86400000);
-if (i >= 0 && i < n) out.push({ i, label: ms[d.getMonth()], anchor: k === 0 ? "start" : "middle" });
+if (i >= 0 && i < n) out.push({ i, label: ms[d.getMonth()], anchor: i < 8 ? "start" : "middle" });
 }
 return out;
 }
 chCumulative(m, r, w) {
-const ps = this.chartPeriods(r).slice().reverse(); // oldest first so current draws on top
+const ps = this.chartPeriods(r).slice(0, 5).reverse(); // oldest first, current on top
 const cur = r.periods.find((p) => p.status === "current");
 const n = Math.max(...ps.map((p) => p.cumulative.length));
 const elapsed = r.summary.elapsed_days - 1;
-const series = ps.map((p) => ({
-name: p.label, color: p.color, faint: p.faint, values: p.cumulative,
-dashFrom: p.status === "current" ? elapsed : undefined, endDot: p.status === "current",
-}));
-const ticks = this.monthTicks(cur.start, n, m.period_months || 12).filter((_, i, a) => w > 520 || i % 2 === 0);
+const series = ps.map((p, i) => {
+const isCur = p.status === "current";
+const isPrev = i === ps.length - 2;
+const end = p.cumulative[p.cumulative.length - 1];
+return {
+name: p.label, color: p.color, thin: !isCur, values: p.cumulative,
+dashFrom: isCur ? elapsed : undefined, dot: isCur,
+endLabel: isCur || isPrev ? `${this.fmt.auto(end)} ${m.unit}` : undefined,
+endSub: isCur ? `${p.label} ${this.t("forecast")}` : isPrev ? p.label : undefined,
+};
+});
 return lineChart({
-w, h: 240, n, series, xLabels: ticks, fmtTick: (v) => this.fmt.num(v, 0, { notation: v >= 10000 ? "compact" : "standard" }),
-markers: [{ i: elapsed }],
+w, h: 280, n, series, xLabels: this.monthTicks(cur.start, n, m.period_months || 12, w),
+fmtTick: (v) => this.fmt.num(v, 0, { notation: v >= 100000 ? "compact" : "standard" }),
+markers: [{ i: elapsed, label: this.t("today") }],
 tip: (i) => {
-const d = new Date(parseIso(cur.start).getTime());
-d.setDate(d.getDate() + i);
-return tipHtml(this.t("day_of", { a: i + 1, b: cur.days }), ps.slice().reverse().map((p) => {
+const d = parseIso(cur.start); d.setDate(d.getDate() + i);
+return tipHtml(`${this.fmt.date(isoDate(d), { day: "2-digit", month: "long" })}`, ps.slice().reverse().map((p) => {
 const v = p.cumulative[i];
 if (v == null) return null;
-const pd = parseIso(p.start); pd.setDate(pd.getDate() + i);
-const est = p.status === "current" && i > elapsed;
-return [p.color, `${p.label}  ${this.fmt.date(isoDate(pd), { day: "2-digit", month: "2-digit" })}`, `${this.fmt.auto(v)} ${m.unit}`, est ? "est" : ""];
-}));
+return [p.color, p.label, `${this.fmt.auto(v)} ${m.unit}`, p.status === "current" && i > elapsed ? "est" : ""];
+}), this.t("day_of", { a: i + 1, b: cur.days }));
 },
 });
 }
@@ -1180,34 +1425,39 @@ const start = parseIso(cur.start);
 const paid = [];
 let run = 0, pi = 0;
 const pays = cur.payments.slice().sort((a, b) => a.date.localeCompare(b.date));
+const dayIso = (i) => isoDate(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
 for (let i = 0; i < n; i++) {
-const d = isoDate(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+const d = dayIso(i);
 while (pi < pays.length && pays[pi].date <= d) run += pays[pi++].amount;
 paid.push(run);
 }
 const elapsed = r.summary.elapsed_days - 1;
+const markers = [{ i: elapsed, label: this.t("today") }];
+for (const tf of m.tariffs || []) {
+const i = daysBetween(start, parseIso(tf.valid_from));
+if (i > 0 && i < n && Math.abs(i - elapsed) > 20) markers.push({ i, label: this.t("tariff_change") });
+}
 return lineChart({
 w, h: 240, n,
 series: [
-{ name: this.t("payments_total"), color: "var(--s2)", values: paid, dashFrom: elapsed, step: true },
-{ name: this.t("cost"), color: "var(--s1)", values: cur.cost_cumulative, dashFrom: elapsed, endDot: true, area: true },
+{ name: this.t("payments_total"), color: "var(--text)", values: paid, dashFrom: elapsed, step: true, thin: true, endLabel: this.fmt.money(paid[n - 1]), endSub: this.t("payments_total") },
+{ name: this.t("cost"), color: HUE, values: cur.cost_cumulative, dashFrom: elapsed, dot: true, area: true, endLabel: this.fmt.money(cur.cost_cumulative[n - 1]), endSub: this.t("cost") },
 ],
-xLabels: this.monthTicks(cur.start, n, m.period_months || 12).filter((_, i) => w > 520 || i % 2 === 0),
+xLabels: this.monthTicks(cur.start, n, m.period_months || 12, w),
 fmtTick: (v) => this.fmt.money(v),
-markers: [{ i: elapsed }],
+markers,
 tip: (i) => {
-const d = isoDate(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
 const diff = paid[i] - cur.cost_cumulative[i];
-return tipHtml(this.fmt.date(d), [
-["var(--s1)", this.t("cost"), this.fmt.money(cur.cost_cumulative[i]), i > elapsed ? "est" : ""],
-["var(--s2)", this.t("payments_total"), this.fmt.money(paid[i])],
-[null, this.t(diff >= 0 ? "credit" : "due"), this.fmt.money(Math.abs(diff))],
+return tipHtml(this.fmt.date(dayIso(i)), [
+[HUE, this.t("cost"), this.fmt.money(cur.cost_cumulative[i], 2), i > elapsed ? "est" : ""],
+["var(--text)", this.t("payments_total"), this.fmt.money(paid[i], 2)],
+[null, this.t(diff >= 0 ? "credit" : "due"), this.fmt.money(Math.abs(diff), 2)],
 ]);
 },
 });
 }
 chMonths(m, r, w) {
-const ps = this.chartPeriods(r).slice(0, 3).reverse();
+const ps = this.chartPeriods(r).slice(0, 2).reverse(); // previous, current
 const byKey = Object.fromEntries((r.months || []).map((x) => [x.month, x]));
 const cur = r.periods.find((p) => p.status === "current");
 const months = m.period_months || 12;
@@ -1220,20 +1470,20 @@ const stacks = [], rows = [];
 for (const p of ps) {
 const sd = parseIso(p.start);
 const d = new Date(sd.getFullYear(), sd.getMonth() + k, 1);
-const key = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
-const x = byKey[key];
+const x = byKey[`${d.getFullYear()}-${pad(d.getMonth() + 1)}`];
 if (!x) { stacks.push({ segments: [] }); continue; }
 const tot = x.actual + x.estimated;
 const a = cost ? (tot ? x.cost * (x.actual / tot) : 0) : x.actual;
 const e = cost ? x.cost - a : x.estimated;
-stacks.push({ segments: [{ v: a, color: p.color }, { v: e, color: p.color, est: true }] });
-rows.push([p.color, `${ms[d.getMonth()]} ${d.getFullYear()}`, cost ? this.fmt.money(a + e) : `${this.fmt.auto(a + e)} ${m.unit}`, e > a ? "est" : ""]);
+const color = p.status === "current" ? HUE : "var(--older)";
+stacks.push({ segments: [{ v: a, color }, { v: e, color, est: true }] });
+rows.push([color, `${ms[d.getMonth()]} ${d.getFullYear()}`, cost ? this.fmt.money(a + e) : `${this.fmt.auto(a + e)} ${m.unit}`, e > a ? "est" : ""]);
 }
 groups.push({ label, stacks, rows });
 }
 return barChart({
-w, h: 240, groups, maxBar: 18,
-fmtTick: (v) => (cost ? this.fmt.money(v) : this.fmt.num(v, 0, { notation: v >= 10000 ? "compact" : "standard" })),
+w, h: 240, groups, maxBar: 22, labelEvery: w < 520 ? 2 : 1,
+fmtTick: (v) => (cost ? this.fmt.money(v) : this.fmt.num(v, 0, { notation: v >= 100000 ? "compact" : "standard" })),
 tip: (i) => tipHtml(groups[i].label, groups[i].rows.slice().reverse()),
 });
 }
@@ -1241,43 +1491,24 @@ chDaily(m, r, w) {
 const src = r.sources || [];
 const days = r.recent || [];
 const groups = days.map((d) => {
-const known = src.map((id, i) => ({ id, v: d.sources?.[id] || 0, color: SOURCE_COLORS[i % SOURCE_COLORS.length] }));
-const ks = known.reduce((a, b) => a + b.v, 0);
 const est = d.estimated > 0 && d.actual === 0;
-const total = d.actual + d.estimated;
-const rest = Math.max(0, total - ks);
-const segs = src.length
-? [...known.map((k) => ({ v: k.v, color: k.color })), { v: rest, color: est ? "var(--s-rest)" : "var(--s-rest)", est }]
-: [{ v: d.actual, color: "var(--s1)" }, { v: d.estimated, color: "var(--s1)", est: true }];
-return { label: this.fmt.date(d.date, { day: "2-digit", month: "2-digit" }), stacks: [{ segments: segs }], d, known, rest, est };
+return { label: this.fmt.date(d.date, { day: "2-digit", month: "2-digit" }), stacks: [{ segments: [{ v: d.actual, color: HUE }, { v: d.estimated, color: HUE, est: true }] }], d, est };
 });
-const every = Math.ceil(groups.length / Math.max(2, Math.floor(w / 64)));
+const every = Math.ceil(groups.length / Math.max(3, Math.floor(w / 72)));
 return barChart({
 w, h: 220, groups, labelEvery: every, maxBar: 10,
 fmtTick: (v) => this.fmt.auto(v),
 tip: (i) => {
 const g = groups[i];
 const total = g.d.actual + g.d.estimated;
-const rows = src.length
-? [...g.known.filter((k) => k.v > 0).map((k) => [k.color, this.entityName(k.id), `${this.fmt.auto(k.v)} ${m.unit}`]), ["var(--s-rest)", this.t("unmetered"), `${this.fmt.auto(g.rest)} ${m.unit}`, g.est ? "est" : ""]]
-: [["var(--s1)", this.t(g.est ? "estimated" : "actual"), `${this.fmt.auto(total)} ${m.unit}`, g.est ? "est" : ""]];
-return tipHtml(this.fmt.date(g.d.date, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }), rows, src.length ? `${this.fmt.auto(total)} ${m.unit}${g.est ? `  ${this.t("estimated")}` : ""}` : "");
-},
-});
+const rows = [[HUE, this.t(g.est ? "estimated" : "actual"), `${this.fmt.auto(total)} ${m.unit}`, g.est ? "est" : ""]];
+let known = 0;
+for (const id of src) {
+const v = g.d.sources?.[id] || 0;
+if (v > 0) { rows.push([null, this.entityName(id), `${this.fmt.auto(v)} ${m.unit}`]); known += v; }
 }
-chForecast(m, r, w) {
-const ms = STRINGS[this.lang].months_short;
-const list = r.forecast_months || [];
-const groups = list.map((x, i) => {
-const [y, mo] = x.month.split("-").map(Number);
-return { label: ms[mo - 1], stacks: [{ segments: [{ v: x.consumption, color: "var(--s1)", est: i > 0 }] }], x, y, mo };
-});
-return barChart({
-w, h: 200, groups, maxBar: 22, fmtTick: (v) => this.fmt.num(v, 0, { notation: v >= 10000 ? "compact" : "standard" }),
-tip: (i) => {
-const g = groups[i];
-const price = (r.summary.unit_price || 0) * (m.factor || 1);
-return tipHtml(`${ms[g.mo - 1]} ${g.y}`, [["var(--s1)", this.t(i > 0 ? "forecast" : "consumption"), `${this.fmt.auto(g.x.consumption)} ${m.unit}`, i > 0 ? "est" : ""], [null, this.t("cost"), this.fmt.money(g.x.consumption * price)]]);
+if (src.length) rows.push([null, this.t("unmetered"), `${this.fmt.auto(Math.max(0, total - known))} ${m.unit}`]);
+return tipHtml(this.fmt.date(g.d.date, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }), rows);
 },
 });
 }
@@ -1285,15 +1516,12 @@ viewReadings(m) {
 const r = this.result(m.id);
 const list = (r?.readings || []).slice().reverse();
 const parsed = parseBulk(this.s.bulk);
-const bulk = this.isAdmin ? `<div class="card section"><div class="card-head"><div class="h2">${esc(this.t("bulk"))}</div></div>
+const bulk = this.isAdmin ? `<section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("bulk"))}</h2></div></div>
 <textarea class="textarea" data-bind="bulk" placeholder="${esc(this.t("bulk_placeholder"))}">${esc(this.s.bulk)}</textarea>
-<div class="row wrap-ok" style="justify-content:space-between;margin-top:12px">
-<div class="row wrap-ok bulk-info">${this.bulkInfo(parsed)}</div>
+<div class="row wrap-ok between" style="margin-top:12px">
+<div class="row wrap-ok bulk-info" style="gap:6px">${this.bulkInfo(parsed)}</div>
 <button class="btn primary" data-act="bulk-import" ${parsed.rows.length ? "" : "disabled"}>${esc(this.t("bulk_import", { n: parsed.rows.length }))}</button>
-</div></div>` : "";
-if (!list.length) {
-return `<div class="card empty"><div class="badge" style="--kc:var(--k-${m.kind})">${ico(KIND_ICON[m.kind], 28)}</div><div class="ttl">${esc(this.t("need_two"))}</div></div>${bulk}`;
-}
+</div></section>` : "";
 const byId = Object.fromEntries((m.readings || []).map((x) => [x.id, x]));
 const rows = list.map((x, i) => {
 const prev = list[i + 1];
@@ -1302,16 +1530,19 @@ const days = prev ? (parseIso(x.ts) - parseIso(prev.ts)) / 86400000 : null;
 const raw = byId[x.id] || {};
 return `<tr>
 <td>${this.fmt.date(x.ts)} <span class="muted">${this.fmt.time(x.ts)}</span></td>
-<td class="r"><b>${this.fmt.num(x.value, x.value % 1 ? 1 : 0, { maximumFractionDigits: 3 })}</b> ${esc(m.unit)}${raw.old_value != null ? ` <span class="pill">${ico("rotate-ccw", 12)}${esc(this.t("swap"))}</span>` : ""}</td>
-<td class="r">${diff == null ? "-" : `${diff < 0 ? "" : "+"}${this.fmt.auto(diff)} ${esc(m.unit)}`}</td>
-<td class="r muted">${diff == null || !days ? "-" : `${this.fmt.auto(diff / days)} ${esc(m.unit)}`}</td>
+<td class="r"><b>${this.fmt.num(x.value, 0, { maximumFractionDigits: 3 })}</b> <span class="muted">${esc(m.unit)}</span>${raw.old_value != null ? ` <span class="pill">${ico("rotate-ccw", 12)}${esc(this.t("swap"))}</span>` : ""}</td>
+<td class="r">${diff == null ? `<span class="muted">-</span>` : `${diff < 0 ? "" : "+"}${this.fmt.auto(diff)} <span class="muted">${esc(m.unit)}</span>`}</td>
+<td class="r">${diff == null || !days ? `<span class="muted">-</span>` : `${this.fmt.auto(diff / days)} <span class="muted">${esc(m.unit)}</span>`}</td>
 <td class="note">${esc(raw.note || "")}</td>
-<td class="act"><div class="row"><button class="ibtn" data-act="edit-reading" data-id="${x.id}" aria-label="${esc(this.t("edit"))}">${ico("pencil", 16)}</button><button class="ibtn" data-act="del-reading" data-id="${x.id}" aria-label="${esc(this.t("delete"))}">${ico("trash-2", 16)}</button></div></td>
+<td class="act"><div class="row"><button class="ibtn" data-act="edit-reading" data-id="${x.id}" aria-label="${esc(this.t("edit"))}" title="${esc(this.t("edit"))}">${ico("pencil", 16)}</button><button class="ibtn" data-act="del-reading" data-id="${x.id}" aria-label="${esc(this.t("delete"))}" title="${esc(this.t("delete"))}">${ico("trash-2", 16)}</button></div></td>
 </tr>`;
 }).join("");
-return `${r ? this.warnings(r) : ""}<div class="card"><div class="scroll-x"><table class="table">
+const table = list.length
+? `<section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("readings"))}</h2><div class="card-sub">${list.length}</div></div></div><div class="scroll-x"><table class="table">
 <thead><tr><th>${esc(this.t("date"))}</th><th class="r">${esc(this.t("value"))}</th><th class="r">${esc(this.t("since_prev"))}</th><th class="r">${esc(this.t("per_day"))}</th><th>${esc(this.t("note"))}</th><th></th></tr></thead>
-<tbody>${rows}</tbody></table></div></div>${bulk}`;
+<tbody>${rows}</tbody></table></div></section>`
+: `<section class="card empty"><div class="tile lg">${ico(KIND_ICON[m.kind], 26)}</div><div class="t">${esc(this.t("need_two"))}</div><button class="btn primary" data-act="read" data-id="${m.id}">${ico("pencil", 16)}${esc(this.t("read_now"))}</button></section>`;
+return `${r ? this.warnings(r) : ""}<div class="grid ${bulk ? "row-2-1" : ""}">${table}${bulk}</div>`;
 }
 bulkInfo(parsed) {
 if (!this.s.bulk.trim()) return "";
@@ -1340,7 +1571,7 @@ tariffs: (m.tariffs || []).map((t) => ({
 _up: numStr(cent ? t.unit_price * 100 : t.unit_price, 4),
 _bp: numStr(t.base_price_year, 2),
 _mp: numStr(t.monthly_payment, 2),
-})),
+})).sort((a, b) => a.valid_from.localeCompare(b.valid_from)),
 };
 }
 draftFactor(d) {
@@ -1371,84 +1602,112 @@ weighting: d.weighting, temperature_entity: d.temperature_entity || "", base_sha
 reading_interval: d.reading_interval, statistics: !!d.statistics, color: d.color || "",
 };
 }
+async loadCandidates() {
+const d = this.s.draft;
+if (!d) return;
+const key = `${(d.areas || []).join(",")}|${d.unit}`;
+if (this.s.cands?.key === key) return;
+this.s.cands = { key, ids: null };
+if (!d.areas?.length) { this.s.cands.ids = []; return; }
+try {
+const res = await this._hass.callWS({ type: "hearth_energy/candidates", areas: d.areas, unit: d.unit });
+if (this.s.cands?.key !== key) return;
+this.s.cands.ids = res.entities || [];
+} catch (err) {
+if (this.s.cands?.key === key) this.s.cands.ids = [];
+}
+this.renderSettingsInPlace();
+}
+dateField(path, value, label) {
+return `<div class="field">${label ? `<span class="lbl">${esc(label)}</span>` : ""}<span class="input"><input data-date="${path}" value="${esc(value ? this.fmt.date(value) : "")}" inputmode="numeric" autocomplete="off" aria-label="${esc(label || this.t("date"))}"><button class="ibtn" data-act="date" data-path="${path}" aria-label="${esc(this.t("choose"))}" title="${esc(this.t("choose"))}">${ico("clock", 17)}</button></span></div>`;
+}
+viewNew() {
+return `<div class="title-row"><div><h1>${esc(this.t("new_meter"))}</h1></div></div>${this.viewSettings(true)}`;
+}
 viewSettings(isNew) {
 const d = this.s.draft;
 if (!d) return "";
 const cent = this.billingUnit(d) === "kWh";
 const bu = this.billingUnit(d);
-const priceSuffix = cent ? `ct/${bu}` : `${this.fmt.currency === "EUR" ? "€" : this.fmt.currency}/${bu}`;
 const cur = this.fmt.currency === "EUR" ? "€" : this.fmt.currency;
+const priceSuffix = cent ? `ct/${bu}` : `${cur}/${bu}`;
 const seg = (key, options, label) => `<div class="field">${label ? `<span class="lbl">${esc(label)}</span>` : ""}<div class="seg">${options
 .map(([v, l, icon]) => `<button class="${String(d[key]) === String(v) ? "sel" : ""}" data-act="set" data-key="${key}" data-value="${esc(v)}">${icon ? ico(icon, 15) : ""}${esc(l)}</button>`).join("")}</div></div>`;
 const text = (key, label, opts = {}) => `<label class="field"><span class="lbl">${esc(label)}</span><span class="input ${opts.big ? "big" : ""}"><input data-bind="draft.${key}" value="${esc(d[key] ?? "")}" ${opts.num ? 'inputmode="decimal"' : ""} placeholder="${esc(opts.ph || "")}" autocomplete="off">${opts.suffix ? `<span class="suffix">${esc(opts.suffix)}</span>` : ""}</span></label>`;
-const dateBtn = (path, value, label) => `<div class="field"><span class="lbl">${esc(label)}</span><button class="input" data-act="date" data-path="${path}">${ico("clock", 16)}<span>${this.fmt.date(value)}</span></button></div>`;
 const stepper = (key, label, min, max, fmt) => `<div class="field"><span class="lbl">${esc(label)}</span><div class="stepper"><button data-act="step" data-key="${key}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="-">${ico("minus", 16)}</button><span class="sv">${esc(fmt ? fmt(d[key]) : d[key])}</span><button data-act="step" data-key="${key}" data-d="1" data-min="${min}" data-max="${max}" aria-label="+">${ico("plus", 16)}</button></div></div>`;
-const meterCard = `<section class="card"><div class="h2">${esc(this.t("s_meter"))}</div>
-${text("name", this.t("name"), { big: true, ph: this.kindLabel(d.kind) })}
+const row = (title, desc, panel) => `<div class="set-row"><div class="about"><div class="t">${esc(title)}</div>${desc ? `<div class="d">${esc(desc)}</div>` : ""}</div><div class="panel">${panel}</div></div>`;
+const meterPanel = `${text("name", this.t("name"), { big: true, ph: this.kindLabel(d.kind) })}
 ${seg("kind", KINDS.map((k) => [k, this.kindLabel(k), KIND_ICON[k]]), this.t("kind"))}
 ${(KIND_UNITS[d.kind] || []).length > 1 ? seg("unit", KIND_UNITS[d.kind].map((u) => [u, u]), this.t("unit")) : ""}
 ${d.kind === "gas" && d.unit === "m³" ? `<div class="fields">${text("_calorific", this.t("calorific"), { num: true, suffix: "kWh/m³" })}${text("_z", this.t("z_number"), { num: true })}</div>` : ""}
-<div class="fields">${text("number", this.t("number"))}${text("provider", this.t("provider"))}</div>
-</section>`;
-const billing = `<section class="card"><div class="h2">${esc(this.t("s_billing"))}</div>
-<div class="fields">${dateBtn("draft.period_start", d.period_start, this.t("period_start"))}
+<div class="fields">${text("number", this.t("number"))}${text("provider", this.t("provider"))}</div>`;
+const billingPanel = `<div class="fields">${this.dateField("draft.period_start", d.period_start, this.t("period_start"))}
 ${seg("period_months", [[12, "12"], [6, "6"], [3, "3"], [1, "1"]], this.t("period_length"))}</div>
-<div class="fields">${stepper("payments_per_period", this.t("payments_n"), 0, 24)}${stepper("payment_day", this.t("payment_day"), 1, 28, (v) => `${v}.`)}</div>
-</section>`;
-const tariffs = `<section class="card"><div class="row" style="justify-content:space-between"><div class="h2">${esc(this.t("s_tariffs"))}</div>
+<div class="fields">${stepper("payments_per_period", this.t("payments_n"), 0, 24)}${stepper("payment_day", this.t("payment_day"), 1, 28, (v) => `${v}.`)}</div>`;
+const tariffsPanel = `<div class="row between"><span class="lbl">${esc(this.t("base_price"))}</span>
 <div class="seg">${["year", "month"].map((k) => `<button class="${d._baseMode === k ? "sel" : ""}" data-act="basemode" data-mode="${k}">${esc(this.t(k === "year" ? "per_year" : "per_month"))}</button>`).join("")}</div></div>
 ${d.tariffs.map((t, i) => `<div class="tariff">
-<div class="head"><button class="input" style="width:auto;height:36px" data-act="date" data-path="draft.tariffs.${i}.valid_from">${ico("clock", 15)}<span>${esc(this.t("valid_from"))} ${this.fmt.date(t.valid_from)}</span></button>
-${d.tariffs.length > 1 ? `<button class="ibtn" data-act="del-tariff" data-i="${i}" aria-label="${esc(this.t("delete"))}">${ico("trash-2", 16)}</button>` : ""}</div>
+<div class="head"><div style="flex:1;max-width:260px">${this.dateField(`draft.tariffs.${i}.valid_from`, t.valid_from, this.t("valid_from"))}</div>
+${d.tariffs.length > 1 ? `<button class="ibtn" data-act="del-tariff" data-i="${i}" aria-label="${esc(this.t("delete"))}" title="${esc(this.t("delete"))}">${ico("trash-2", 16)}</button>` : ""}</div>
 <div class="fields">
 <label class="field"><span class="lbl">${esc(this.t("unit_price"))}</span><span class="input"><input inputmode="decimal" data-bind="draft.tariffs.${i}._up" value="${esc(t._up)}"><span class="suffix">${esc(priceSuffix)}</span></span></label>
-<label class="field"><span class="lbl">${esc(this.t("base_price"))}</span><span class="input"><input inputmode="decimal" data-bind="draft.tariffs.${i}._bp" value="${esc(t._bp)}"><span class="suffix">${esc(cur)}/${esc(this.t(d._baseMode === "month" ? "per_month" : "per_year"))}</span></span></label>
+<label class="field"><span class="lbl">${esc(this.t("base_price"))}</span><span class="input"><input inputmode="decimal" data-bind="draft.tariffs.${i}._bp" value="${esc(t._bp)}"><span class="suffix">${esc(cur)} ${esc(this.t(d._baseMode === "month" ? "per_month" : "per_year"))}</span></span></label>
 <label class="field"><span class="lbl">${esc(this.t("monthly_payment"))}</span><span class="input"><input inputmode="decimal" data-bind="draft.tariffs.${i}._mp" value="${esc(t._mp)}"><span class="suffix">${esc(cur)}</span></span></label>
 </div></div>`).join("")}
-<div><button class="btn" data-act="add-tariff">${ico("plus", 16)}${esc(this.t("add_tariff"))}</button></div>
-</section>`;
-const resolved = (this.result(d.id)?.sources || []).filter((id) => !d.sources.includes(id));
-const sources = `<section class="card"><div class="h2">${esc(this.t("s_sources"))}</div>
-<div class="field"><div class="row" style="justify-content:space-between"><span class="lbl">${esc(this.t("entities"))}</span><button class="btn sm ghost" data-act="pick-sources">${ico("plus", 15)}${esc(this.t("add"))}</button></div>
-<div class="chips">${d.sources.map((id) => `<span class="echip">${ico("plug", 15)}<span>${esc(this.entityName(id))}</span><button class="ibtn" data-act="rm-source" data-id="${esc(id)}" aria-label="${esc(this.t("delete"))}">${ico("x", 14)}</button></span>`).join("") || `<span class="lbl">${esc(this.t("none"))}</span>`}</div></div>
-<div class="field"><div class="row" style="justify-content:space-between"><span class="lbl">${esc(this.t("areas"))}</span><button class="btn sm ghost" data-act="pick-areas">${ico("plus", 15)}${esc(this.t("add"))}</button></div>
-<div class="chips">${d.areas.map((id) => `<span class="echip">${ico("map-pin", 15)}<span>${esc(this._hass.areas?.[id]?.name || id)}</span><button class="ibtn" data-act="rm-area" data-id="${esc(id)}" aria-label="${esc(this.t("delete"))}">${ico("x", 14)}</button></span>`).join("") || `<span class="lbl">${esc(this.t("none"))}</span>`}</div></div>
-${d.areas.length && (resolved.length || (d.exclude || []).length) ? `<div class="field"><span class="lbl">${esc(this.t("from_areas"))}</span><div class="chips">
-${[...resolved, ...(d.exclude || [])].map((id) => { const off = (d.exclude || []).includes(id); return `<span class="echip ${off ? "off" : ""}">${ico("plug", 15)}<span>${esc(this.entityName(id))}</span><button class="ibtn" data-act="toggle-exclude" data-id="${esc(id)}" aria-label="${esc(this.t(off ? "add" : "delete"))}">${ico(off ? "plus" : "x", 14)}</button></span>`; }).join("")}</div></div>` : ""}
-</section>`;
-const dist = `<section class="card"><div class="h2">${esc(this.t("s_distribution"))}</div>
-${seg("weighting", [["profile", this.t("w_profile"), "leaf"], ["even", this.t("w_even"), "layers"], ["degree_days", this.t("w_degree_days"), "thermometer"]], "")}
-${d.weighting === "degree_days" ? `<div class="fields"><div class="field"><span class="lbl">${esc(this.t("temperature"))}</span><button class="input" data-act="pick-temp">${ico("thermometer", 16)}<span>${esc(d.temperature_entity ? this.entityName(d.temperature_entity) : this.t("choose"))}</span></button></div>
-${stepper("base_share", this.t("base_share"), 0, 0.9, (v) => this.fmt.pct(v, false))}</div>` : ""}
-</section>`;
-const more = `<section class="card"><div class="h2">${esc(this.t("s_more"))}</div>
-${stepper("reading_interval", this.t("reminder"), 0, 365, (v) => (Number(v) ? this.t("every_n_days", { n: v }) : this.t("off")))}
-<div class="toggle-row"><div><div style="font-weight:600">${esc(this.t("statistics"))}</div><div class="lbl">${esc(this.t("statistics_sub"))}</div></div>
-<button class="switch ${d.statistics ? "on" : ""}" role="switch" aria-checked="${!!d.statistics}" data-act="toggle" data-key="statistics"></button></div>
-${isNew ? "" : `<div><button class="btn danger" data-act="del-meter">${ico("trash-2", 16)}${esc(this.t("delete_meter"))}</button></div>`}
-</section>`;
+<div><button class="btn" data-act="add-tariff">${ico("plus", 16)}${esc(this.t("add_tariff"))}</button></div>`;
+const cands = this.s.cands?.ids;
+const excl = new Set(d.exclude || []);
+const viaAreas = (cands || []).filter((id) => !d.sources.includes(id));
+const sourcesPanel = `<div class="field"><div class="subhead"><span>${esc(this.t("entities"))}</span><button class="btn sm ghost" data-act="pick-sources">${ico("plus", 15)}${esc(this.t("add"))}</button></div>
+<div class="chips">${d.sources.map((id) => `<span class="echip">${ico("plug", 15)}<span>${esc(this.entityName(id))}</span><button class="ibtn" data-act="rm-source" data-id="${esc(id)}" aria-label="${esc(this.t("delete"))}">${ico("x", 14)}</button></span>`).join("") || `<span class="meta">${esc(this.t("none"))}</span>`}</div></div>
+<div class="field"><div class="subhead"><span>${esc(this.t("areas"))}</span><button class="btn sm ghost" data-act="pick-areas">${ico("plus", 15)}${esc(this.t("add"))}</button></div>
+<div class="chips">${d.areas.map((id) => `<span class="echip">${ico("map-pin", 15)}<span>${esc(this._hass.areas?.[id]?.name || id)}</span><button class="ibtn" data-act="rm-area" data-id="${esc(id)}" aria-label="${esc(this.t("delete"))}">${ico("x", 14)}</button></span>`).join("") || `<span class="meta">${esc(this.t("none"))}</span>`}</div></div>
+${d.areas.length ? `<div class="field"><div class="subhead"><span>${esc(this.t("from_areas"))}</span></div><div class="chips">
+${cands == null ? `<span class="meta">${esc(this.t("loading"))}</span>` : viaAreas.map((id) => { const off = excl.has(id); return `<span class="echip ${off ? "off" : ""}">${ico("plug", 15)}<span>${esc(this.entityName(id))}</span><button class="ibtn" data-act="toggle-exclude" data-id="${esc(id)}" aria-label="${esc(this.t(off ? "add" : "delete"))}" title="${esc(this.t(off ? "add" : "delete"))}">${ico(off ? "plus" : "x", 14)}</button></span>`; }).join("") || `<span class="meta">${esc(this.t("none"))}</span>`}</div></div>` : ""}`;
+const distPanel = `${seg("weighting", [["profile", this.t("w_profile"), "leaf"], ["even", this.t("w_even"), "layers"], ["degree_days", this.t("w_degree_days"), "thermometer"]], "")}
+${d.weighting === "degree_days" ? `<div class="fields"><div class="field"><span class="lbl">${esc(this.t("temperature"))}</span><button class="input" data-act="pick-temp">${ico("thermometer", 16)}<span class="grow">${esc(d.temperature_entity ? this.entityName(d.temperature_entity) : this.t("choose"))}</span></button></div>
+${stepper("base_share", this.t("base_share"), 0, 0.9, (v) => this.fmt.pct(v, false))}</div>` : ""}`;
+const morePanel = `${stepper("reading_interval", this.t("reminder"), 0, 365, (v) => (Number(v) ? this.t("every_n_days", { n: v }) : this.t("off")))}
+<div class="toggle-row"><div><div class="t">${esc(this.t("statistics"))}</div><div class="meta">${esc(this.t("statistics_sub"))}</div></div>
+<button class="switch ${d.statistics ? "on" : ""}" role="switch" aria-checked="${!!d.statistics}" data-act="toggle" data-key="statistics" aria-label="${esc(this.t("statistics"))}"></button></div>
+${isNew ? "" : `<div><button class="btn danger" data-act="del-meter">${ico("trash-2", 16)}${esc(this.t("delete_meter"))}</button></div>`}`;
+const curT = d.tariffs.slice().sort((a, b) => a.valid_from.localeCompare(b.valid_from)).filter((t) => t.valid_from <= isoDate(new Date())).pop() || d.tariffs[0];
+const descMeter = [this.kindLabel(d.kind), d.unit, d.provider].filter(Boolean).join(", ");
+const descBilling = `${this.fmt.date(d.period_start)}, ${this.t("months_n", { n: d.period_months })}, ${d.payments_per_period} x ${this.t("payment")}`;
+const descTariff = curT ? `${curT._up || 0} ${priceSuffix}, ${this.t("payment")} ${curT._mp || 0} ${cur}` : "";
+const nSources = d.sources.length + viaAreas.filter((id) => !excl.has(id)).length;
+const descSources = `${nSources} ${this.t("entities")}${d.areas.length ? `, ${d.areas.length} ${this.t("areas")}` : ""}`;
+const descDist = this.t(`w_${d.weighting}`);
 const bar = this.s.dirty || isNew ? `<div class="savebar"><span>${esc(isNew ? this.t("new_meter") : d.name)}</span><div class="row" style="gap:8px">
 <button class="btn" data-act="discard">${esc(this.t(isNew ? "cancel" : "discard"))}</button>
 <button class="btn primary" data-act="save-meter" ${(d.name || "").trim() ? "" : "disabled"}>${ico("check", 16)}${esc(this.t("save"))}</button></div></div>` : "";
-return `<div class="settings">${meterCard}${tariffs}${billing}${sources}${dist}${more}</div>${bar}`;
+return `<div class="settings">
+${row(this.t("s_meter"), descMeter, meterPanel)}
+${row(this.t("s_tariffs"), descTariff, tariffsPanel)}
+${row(this.t("s_billing"), descBilling, billingPanel)}
+${row(this.t("s_sources"), descSources, sourcesPanel)}
+${row(this.t("s_distribution"), descDist, distPanel)}
+${row(this.t("s_more"), "", morePanel)}
+</div>${bar}`;
 }
-renderLayer() {
+renderLayer(animate = false) {
 const layer = this.q(".layer");
 if (!layer) return;
 const dlg = this.s.dialog;
 let html = "";
-if (dlg?.type === "reading") html += this.dlgReading(dlg);
-if (dlg?.type === "confirm") html += `<div class="scrim" data-act="close-dialog"><div class="dialog" role="dialog" aria-modal="true">
-<div class="ttl">${esc(dlg.text)}</div>
+const cls = `scrim${animate ? " anim" : ""}`;
+if (dlg?.type === "reading") html += this.dlgReading(dlg, cls);
+if (dlg?.type === "confirm") html += `<div class="${cls}" data-act="close-dialog"><div class="dialog" role="dialog" aria-modal="true">
+<div class="dh"><div class="grow">${esc(dlg.text)}</div></div>
 <div class="actions"><button class="btn" data-act="close-dialog">${esc(this.t("cancel"))}</button><button class="btn danger" data-act="confirm">${ico("trash-2", 16)}${esc(this.t("delete"))}</button></div></div></div>`;
-if (dlg?.type === "picker") html += this.dlgPicker(dlg);
+if (dlg?.type === "picker") html += this.dlgPicker(dlg, cls);
 if (this.s.pop) html += this.popDate(this.s.pop);
 if (this.s.toast) html += `<div class="toast ${this.s.toast.bad ? "bad" : ""}">${ico(this.s.toast.bad ? "x" : "check", 16)}${esc(this.s.toast.text)}</div>`;
 layer.innerHTML = html;
 const focus = layer.querySelector("[autofocus]");
 if (focus && !this._focused) { focus.focus(); this._focused = true; }
 }
-dlgReading(dlg) {
+dlgReading(dlg, cls) {
 const m = this.meter(dlg.meterId);
 if (!m) return "";
 const r = this.result(m.id);
@@ -1457,16 +1716,16 @@ const ts = `${dlg.r.date}T${dlg.r.time || "12:00"}`;
 const prev = list.filter((x) => x.ts <= ts).pop();
 const v = parseNum(dlg.r.value);
 const lower = prev && !dlg.r.swap && !Number.isNaN(v) && v < prev.value;
-return `<div class="scrim" data-act="close-dialog"><div class="dialog" role="dialog" aria-modal="true">
-<div class="dh"><div class="badge sm" style="--kc:var(--k-${m.kind})">${ico(KIND_ICON[m.kind], 17)}</div><div class="grow"><div class="ttl">${esc(m.name)}</div></div><button class="ibtn" data-act="close-dialog" aria-label="${esc(this.t("cancel"))}">${ico("x", 18)}</button></div>
-${prev ? `<div class="ref"><span class="lbl">${esc(this.t("last_reading"))} ${this.fmt.date(prev.ts)}</span><span class="num" style="font-weight:600">${this.fmt.num(prev.value, prev.value % 1 ? 1 : 0, { maximumFractionDigits: 3 })} ${esc(m.unit)}</span></div>` : ""}
+return `<div class="${cls}" data-act="close-dialog"><div class="dialog k-${m.kind}" role="dialog" aria-modal="true">
+<div class="dh"><div class="tile sm">${ico(KIND_ICON[m.kind], 17)}</div><div class="grow">${esc(m.name)}</div><button class="ibtn" data-act="close-dialog" aria-label="${esc(this.t("cancel"))}">${ico("x", 18)}</button></div>
+${prev ? `<div class="ref"><span class="muted">${esc(this.t("last_reading"))} ${this.fmt.date(prev.ts)}</span><b class="num">${this.fmt.num(prev.value, 0, { maximumFractionDigits: 3 })} ${esc(m.unit)}</b></div>` : ""}
 ${dlg.r.swap ? `<label class="field"><span class="lbl">${esc(this.t("old_value"))}</span><span class="input"><input inputmode="decimal" data-bind="dialog.r.old_value" value="${esc(dlg.r.old_value)}"><span class="suffix">${esc(m.unit)}</span></span></label>` : ""}
 <label class="field"><span class="lbl">${esc(this.t(dlg.r.swap ? "new_value" : "value"))}</span><span class="input big ${lower ? "invalid" : ""}"><input inputmode="decimal" data-bind="dialog.r.value" value="${esc(dlg.r.value)}" autofocus autocomplete="off"><span class="suffix">${esc(m.unit)}</span></span></label>
-<div class="row wrap-ok delta-row">${this.readingDelta(m, prev, v, dlg.r.date, lower)}</div>
-<div class="fields"><div class="field"><span class="lbl">${esc(this.t("date"))}</span><button class="input" data-act="date" data-path="dialog.r.date">${ico("clock", 16)}<span>${this.fmt.date(dlg.r.date)}</span></button></div>
+<div class="row wrap-ok delta-row" style="gap:6px;min-height:24px">${this.readingDelta(m, prev, v, dlg.r.date, lower)}</div>
+<div class="fields">${this.dateField("dialog.r.date", dlg.r.date, this.t("date"))}
 <label class="field"><span class="lbl">${esc(this.t("time"))}</span><span class="input"><input inputmode="numeric" data-bind="dialog.r.time" value="${esc(dlg.r.time)}" placeholder="12:00"></span></label></div>
 <label class="field"><span class="lbl">${esc(this.t("note"))}</span><span class="input"><input data-bind="dialog.r.note" value="${esc(dlg.r.note)}"></span></label>
-<div class="toggle-row"><span style="font-weight:600">${esc(this.t("swap"))}</span><button class="switch ${dlg.r.swap ? "on" : ""}" role="switch" aria-checked="${!!dlg.r.swap}" data-act="toggle-swap"></button></div>
+<div class="toggle-row"><span class="t">${esc(this.t("swap"))}</span><button class="switch ${dlg.r.swap ? "on" : ""}" role="switch" aria-checked="${!!dlg.r.swap}" data-act="toggle-swap" aria-label="${esc(this.t("swap"))}"></button></div>
 <div class="actions">${dlg.r.id ? `<button class="btn danger" style="margin-right:auto" data-act="del-reading" data-id="${dlg.r.id}">${ico("trash-2", 16)}${esc(this.t("delete"))}</button>` : ""}
 <button class="btn" data-act="close-dialog">${esc(this.t("cancel"))}</button><button class="btn primary" data-act="save-reading" ${Number.isNaN(v) ? "disabled" : ""}>${ico("check", 16)}${esc(this.t("save"))}</button></div>
 </div></div>`;
@@ -1476,25 +1735,41 @@ if (lower) return `<span class="pill bad">${ico("bell", 13)}${esc(this.t("lower_
 if (!prev || Number.isNaN(v)) return "";
 const diff = v - prev.value;
 const days = Math.max(1, daysBetween(parseIso(prev.ts), parseIso(date)));
-return `<span class="pill">+${this.fmt.auto(diff)} ${esc(m.unit)}</span><span class="pill">${this.fmt.auto(diff / days)} ${esc(m.unit)} ${esc(this.t("per_day"))}</span>`;
+return `<span class="pill kind">+${this.fmt.auto(diff)} ${esc(m.unit)}</span><span class="pill">${this.fmt.auto(diff / days)} ${esc(m.unit)} ${esc(this.t("per_day"))}</span>`;
 }
-dlgPicker(dlg) {
+pickerItems(dlg) {
 const q = (dlg.search || "").toLowerCase();
 const items = dlg.items.filter((x) => !q || `${x.label} ${x.sub || ""} ${x.id}`.toLowerCase().includes(q));
-return `<div class="scrim" data-act="close-dialog"><div class="dialog wide" role="dialog" aria-modal="true">
-<div class="dh"><div class="grow ttl">${esc(dlg.title)}</div><button class="ibtn" data-act="close-dialog" aria-label="${esc(this.t("cancel"))}">${ico("x", 18)}</button></div>
+return items.map((x) => `<button data-act="pick" data-id="${esc(x.id)}">${dlg.multi ? `<span class="check ${dlg.selected.has(x.id) ? "on" : ""}">${ico("check", 14)}</span>` : ico(x.icon || "plug", 18)}
+<span class="grow"><div>${esc(x.label)}</div>${x.sub ? `<div class="sub">${esc(x.sub)}</div>` : ""}</span>${x.right ? `<span class="sub num">${esc(x.right)}</span>` : ""}</button>`).join("")
+|| `<div class="empty muted" style="padding:32px">${esc(this.t("nothing_found"))}</div>`;
+}
+dlgPicker(dlg, cls) {
+return `<div class="${cls}" data-act="close-dialog"><div class="dialog wide" role="dialog" aria-modal="true">
+<div class="dh"><div class="grow">${esc(dlg.title)}</div><button class="ibtn" data-act="close-dialog" aria-label="${esc(this.t("cancel"))}">${ico("x", 18)}</button></div>
 <span class="input">${ico("search", 16)}<input data-bind="dialog.search" value="${esc(dlg.search || "")}" placeholder="${esc(this.t("search"))}" autofocus autocomplete="off"></span>
-<div class="list">${items.map((x) => `<button data-act="pick" data-id="${esc(x.id)}">${dlg.multi ? `<span class="check ${dlg.selected.has(x.id) ? "on" : ""}">${ico("check", 14)}</span>` : ico(x.icon || "plug", 18)}
-<span class="grow"><div style="font-weight:500">${esc(x.label)}</div>${x.sub ? `<div class="lbl">${esc(x.sub)}</div>` : ""}</span>${x.right ? `<span class="lbl num">${esc(x.right)}</span>` : ""}</button>`).join("") || `<div class="empty muted" style="padding:32px">${esc(this.t("nothing_found"))}</div>`}</div>
+<div class="list">${this.pickerItems(dlg)}</div>
 ${dlg.multi ? `<div class="actions"><button class="btn" data-act="close-dialog">${esc(this.t("cancel"))}</button><button class="btn primary" data-act="pick-done">${ico("check", 16)}${esc(this.t("save"))}</button></div>` : ""}
 </div></div>`;
 }
 popDate(pop) {
 const sel = this.getPath(pop.path);
 const month = pop.month;
+const today = isoDate(new Date());
+const nav = (d, label) => `<button class="ibtn" data-act="cal-nav" data-d="${d}" aria-label="${label}">${ico("chevron-right", 18, d < 0 ? "rot180" : "")}</button>`;
+let head, body;
+if (pop.mode === "years") {
+const from = pop.yearFrom;
+const selY = sel ? Number(sel.slice(0, 4)) : null;
+head = `${nav(-1, "-")}<span class="cal-title">${from} - ${from + 11}</span>${nav(1, "+")}`;
+body = `<div class="cal months">${Array.from({ length: 12 }, (_, i) => from + i).map((y) => `<button class="${y === selY ? "sel" : ""} ${y === new Date().getFullYear() ? "today" : ""}" data-act="cal-year" data-y="${y}">${y}</button>`).join("")}</div>`;
+} else if (pop.mode === "months") {
+const ms = STRINGS[this.lang].months_short;
+head = `${nav(-1, "-")}<button class="cal-title" data-act="cal-mode" data-mode="years">${month.getFullYear()}</button>${nav(1, "+")}`;
+body = `<div class="cal months">${ms.map((l, i) => `<button class="${sel && sel.slice(0, 7) === `${month.getFullYear()}-${pad(i + 1)}` ? "sel" : ""}" data-act="cal-month" data-m="${i}">${esc(l)}</button>`).join("")}</div>`;
+} else {
 const first = new Date(month.getFullYear(), month.getMonth(), 1);
 const offset = (first.getDay() + 6) % 7;
-const today = isoDate(new Date());
 const cells = [];
 for (let i = 0; i < 42; i++) {
 const d = new Date(first.getFullYear(), first.getMonth(), 1 - offset + i);
@@ -1502,11 +1777,11 @@ const iso = isoDate(d);
 cells.push(`<button class="${d.getMonth() !== month.getMonth() ? "out" : ""} ${iso === today ? "today" : ""} ${iso === sel ? "sel" : ""}" data-act="pick-date" data-date="${iso}">${d.getDate()}</button>`);
 }
 const title = new Intl.DateTimeFormat(this.fmt.lang, { month: "long", year: "numeric" }).format(month);
+head = `${nav(-1, "-")}<button class="cal-title" data-act="cal-mode" data-mode="months">${esc(title)}</button>${nav(1, "+")}`;
+body = `<div class="cal">${STRINGS[this.lang].weekdays_short.map((w) => `<span class="wd">${w}</span>`).join("")}${cells.join("")}</div>`;
+}
 return `<div class="scrim" style="background:transparent" data-act="close-pop"></div><div class="pop" style="left:${pop.x}px;top:${pop.y}px">
-<div class="cal-head"><button class="ibtn" data-act="cal-nav" data-d="-1" aria-label="-">${ico("chevron-right", 18, "rot180")}</button>
-<span style="font-weight:600">${esc(title)}</span>
-<button class="ibtn" data-act="cal-nav" data-d="1" aria-label="+">${ico("chevron-right", 18)}</button></div>
-<div class="cal">${STRINGS[this.lang].weekdays_short.map((w) => `<span class="wd">${w}</span>`).join("")}${cells.join("")}</div>
+<div class="cal-head">${head}</div>${body}
 <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sm" data-act="pick-date" data-date="${today}">${esc(this.t("today"))}</button></div>
 </div>`;
 }
@@ -1524,12 +1799,23 @@ for (const k of rest.slice(0, -1)) o = o[k];
 o[rest[rest.length - 1]] = value;
 }
 _onInput(e) {
+const dateEl = e.target.closest?.("[data-date]");
+if (dateEl) {
+const iso = this.fmt.parseDate(dateEl.value);
+dateEl.closest(".input")?.classList.toggle("invalid", !!dateEl.value.trim() && !iso);
+if (iso) {
+this.setPath(dateEl.dataset.date, iso);
+if (dateEl.dataset.date.startsWith("draft.")) this.markDirty();
+if (dateEl.dataset.date.startsWith("dialog.r.")) this.updateReadingHints();
+}
+return;
+}
 const el = e.target.closest?.("[data-bind]");
 if (!el) return;
 const path = el.dataset.bind;
 this.setPath(path, el.value);
 if (path.startsWith("draft.")) {
-if (!this.s.dirty) { this.s.dirty = true; this.renderSavebar(); }
+this.markDirty();
 if (path === "draft.name") this.q('[data-act="save-meter"]')?.toggleAttribute("disabled", !el.value.trim());
 } else if (path === "bulk") {
 const parsed = parseBulk(this.s.bulk);
@@ -1537,6 +1823,20 @@ const info = this.q(".bulk-info"); if (info) info.innerHTML = this.bulkInfo(pars
 const btn = this.q('[data-act="bulk-import"]');
 if (btn) { btn.toggleAttribute("disabled", !parsed.rows.length); btn.textContent = this.t("bulk_import", { n: parsed.rows.length }); }
 } else if (path.startsWith("dialog.r.")) {
+this.updateReadingHints();
+} else if (path === "dialog.search") {
+const list = this.q(".layer .list");
+if (list) { list.innerHTML = this.pickerItems(this.s.dialog); list.scrollTop = 0; }
+}
+}
+_onChange(e) {
+const dateEl = e.target.closest?.("[data-date]");
+if (!dateEl) return;
+const iso = this.getPath(dateEl.dataset.date);
+if (iso) { dateEl.value = this.fmt.date(iso); dateEl.closest(".input")?.classList.remove("invalid"); }
+if (dateEl.dataset.date.startsWith("draft.")) this.renderSettingsInPlace();
+}
+updateReadingHints() {
 const dlg = this.s.dialog, m = this.meter(dlg.meterId);
 const list = (this.result(m.id)?.readings || []).filter((x) => x.id !== dlg.r.id);
 const prev = list.filter((x) => x.ts <= `${dlg.r.date}T${dlg.r.time || "12:00"}`).pop();
@@ -1545,34 +1845,44 @@ const lower = prev && !dlg.r.swap && !Number.isNaN(v) && v < prev.value;
 const row = this.q(".layer .delta-row"); if (row) row.innerHTML = this.readingDelta(m, prev, v, dlg.r.date, lower);
 this.q(".layer .input.big")?.classList.toggle("invalid", !!lower);
 this.q('.layer [data-act="save-reading"]')?.toggleAttribute("disabled", Number.isNaN(v));
-} else if (path === "dialog.search") {
-const pos = el.selectionStart;
-this.renderLayer();
-const inp = this.q('.layer [data-bind="dialog.search"]');
-if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
 }
+markDirty() {
+if (this.s.dirty) return;
+this.s.dirty = true;
+this.renderSettingsInPlace();
 }
-renderSavebar() {
+renderSettingsInPlace() {
+if (!(this.s.tab === "settings" || this.s.view === "new")) return;
 const main = this.q("main");
-if (this.s.tab === "settings" || this.s.view === "new") {
 const y = window.scrollY;
 const active = this.shadowRoot.activeElement;
-const bind = active?.dataset?.bind, pos = active?.selectionStart;
-main.innerHTML = this.s.view === "new" ? this.viewSettings(true) : this.viewMeter();
-if (bind) { const el = this.q(`[data-bind="${bind}"]`); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {  } } }
-window.scrollTo(0, y);
+const key = active?.dataset?.bind ? `[data-bind="${active.dataset.bind}"]` : active?.dataset?.date ? `[data-date="${active.dataset.date}"]` : null;
+let pos = null;
+try { pos = active?.selectionStart; } catch (err) {  }
+const activeValue = active?.value;
+main.innerHTML = this.s.view === "new" ? this.viewNew() : this.viewMeter();
+if (key) {
+const el = this.q(key);
+if (el) {
+if (activeValue != null && el.dataset.date) el.value = activeValue;
+el.focus();
+try { if (pos != null) el.setSelectionRange(pos, pos); } catch (err) {  }
 }
+}
+window.scrollTo(0, y);
 }
 rerenderDraft() {
 this.s.dirty = true;
-this.renderSavebar();
+this.renderSettingsInPlace();
+this.loadCandidates();
 }
 _onKey(e) {
 if (e.key === "Escape") {
 if (this.s.pop) { this.s.pop = null; this.renderLayer(); }
-else if (this.s.dialog) { this.closeDialog(); }
+else if (this.s.dialog) this.closeDialog();
 }
 if (e.key === "Enter" && this.s.dialog?.type === "reading" && e.target.matches?.("input")) this.saveReading();
+if (e.key === "Enter" && e.target.matches?.("[data-date]")) e.target.blur();
 if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("article[data-act]")) { e.preventDefault(); this.go(e.target.dataset.view); }
 }
 closeDialog() { this.s.dialog = null; this._focused = false; this.renderLayer(); }
@@ -1580,7 +1890,7 @@ async _onClick(e) {
 const el = e.target.closest("[data-act]");
 if (!el) return;
 const act = el.dataset.act;
-if ((act === "close-dialog" || act === "close-pop") && e.target.closest(".dialog, .pop") && el.classList.contains("scrim")) return;
+if ((act === "close-dialog" || act === "close-pop") && el.classList.contains("scrim") && e.target.closest(".dialog, .pop")) return;
 e.stopPropagation();
 const d = this.s.draft;
 switch (act) {
@@ -1604,7 +1914,7 @@ this.s.dialog = { type: "confirm", text: this.t("delete_reading_q"), run: async 
 await this.ws({ type: "hearth_energy/reading/delete", meter_id: meterId, reading_id: el.dataset.id });
 this.toast(this.t("reading_deleted"));
 } };
-return this.renderLayer();
+return this.renderLayer(true);
 }
 case "confirm": {
 const run = this.s.dialog.run;
@@ -1621,29 +1931,41 @@ this.toast(this.t("imported", { n: res.count }));
 return this.render();
 }
 case "date": {
-const rect = el.getBoundingClientRect();
+const rect = (el.closest(".input") || el).getBoundingClientRect();
 const val = this.getPath(el.dataset.path) || isoDate(new Date());
-const x = clamp(rect.left, 8, window.innerWidth - 300);
-const y = rect.bottom + 360 > window.innerHeight ? Math.max(8, rect.top - 366) : rect.bottom + 6;
-this.s.pop = { path: el.dataset.path, month: parseIso(val), x, y };
+const x = clamp(rect.left, 8, window.innerWidth - 308);
+const y = rect.bottom + 370 > window.innerHeight ? Math.max(8, rect.top - 376) : rect.bottom + 6;
+const mo = parseIso(val);
+this.s.pop = { path: el.dataset.path, month: mo, mode: "days", yearFrom: mo.getFullYear() - 7, x, y };
 return this.renderLayer();
 }
 case "cal-nav": {
-const mo = this.s.pop.month;
-this.s.pop.month = new Date(mo.getFullYear(), mo.getMonth() + Number(el.dataset.d), 1);
+const p = this.s.pop, step = Number(el.dataset.d);
+if (p.mode === "years") p.yearFrom += 12 * step;
+else if (p.mode === "months") p.month = new Date(p.month.getFullYear() + step, p.month.getMonth(), 1);
+else p.month = new Date(p.month.getFullYear(), p.month.getMonth() + step, 1);
 return this.renderLayer();
 }
+case "cal-mode": {
+const p = this.s.pop;
+p.mode = el.dataset.mode;
+if (p.mode === "years") p.yearFrom = p.month.getFullYear() - 7;
+return this.renderLayer();
+}
+case "cal-year": this.s.pop.month = new Date(Number(el.dataset.y), this.s.pop.month.getMonth(), 1); this.s.pop.mode = "months"; return this.renderLayer();
+case "cal-month": this.s.pop.month = new Date(this.s.pop.month.getFullYear(), Number(el.dataset.m), 1); this.s.pop.mode = "days"; return this.renderLayer();
 case "pick-date": {
 const path = this.s.pop.path;
 this.setPath(path, el.dataset.date);
 this.s.pop = null;
 if (path.startsWith("draft.")) this.rerenderDraft();
+else if (path.startsWith("dialog.")) { this.renderLayer(); this.updateReadingHints(); return; }
 return this.renderLayer();
 }
 case "set": {
 const key = el.dataset.key;
 let v = el.dataset.value;
-if (["period_months"].includes(key)) v = Number(v);
+if (key === "period_months") v = Number(v);
 d[key] = v;
 if (key === "kind") {
 d.unit = KIND_UNITS[v][0];
@@ -1681,8 +2003,8 @@ case "del-tariff": d.tariffs.splice(Number(el.dataset.i), 1); return this.rerend
 case "rm-source": d.sources = d.sources.filter((x) => x !== el.dataset.id); return this.rerenderDraft();
 case "rm-area": d.areas = d.areas.filter((x) => x !== el.dataset.id); return this.rerenderDraft();
 case "toggle-exclude": {
-d.exclude ||= [];
-d.exclude = d.exclude.includes(el.dataset.id) ? d.exclude.filter((x) => x !== el.dataset.id) : [...d.exclude, el.dataset.id];
+const id = el.dataset.id;
+d.exclude = (d.exclude || []).includes(id) ? d.exclude.filter((x) => x !== id) : [...(d.exclude || []), id];
 return this.rerenderDraft();
 }
 case "pick-sources": return this.openPicker("sources");
@@ -1691,8 +2013,10 @@ case "pick-temp": return this.openPicker("temp");
 case "pick": {
 const dlg = this.s.dialog;
 if (dlg.multi) {
-dlg.selected.has(el.dataset.id) ? dlg.selected.delete(el.dataset.id) : dlg.selected.add(el.dataset.id);
-return this.renderLayer();
+const id = el.dataset.id;
+dlg.selected.has(id) ? dlg.selected.delete(id) : dlg.selected.add(id);
+el.querySelector(".check")?.classList.toggle("on", dlg.selected.has(id));
+return;
 }
 dlg.done([el.dataset.id]);
 this.closeDialog();
@@ -1715,7 +2039,7 @@ await this.ws({ type: "hearth_energy/meter/delete", meter_id: m.id });
 this.toast(this.t("deleted"));
 this.go("all");
 } };
-return this.renderLayer();
+return this.renderLayer(true);
 }
 default:
 }
@@ -1729,7 +2053,7 @@ type: "reading", meterId,
 r: { id: raw?.id, date: isoDate(ts), time: `${pad(ts.getHours())}:${pad(ts.getMinutes())}`, value: num(raw?.value), old_value: num(raw?.old_value), swap: raw?.old_value != null, note: raw?.note || "" },
 };
 this._focused = false;
-this.renderLayer();
+this.renderLayer(true);
 }
 async saveReading() {
 const dlg = this.s.dialog;
@@ -1753,12 +2077,14 @@ this.toast(this.t("reading_saved"));
 async saveMeter() {
 const payload = this.fromDraft(this.s.draft);
 if (!payload.name) return;
+const btn = this.q('[data-act="save-meter"]');
+btn?.setAttribute("disabled", "");
 try {
 const res = await this.ws({ type: "hearth_energy/meter/save", meter: payload });
 this.toast(this.t("saved"));
 this.s.dirty = false;
 this.go(res.meter_id, payload.id ? "settings" : "overview");
-} catch (err) {  }
+} catch (err) { btn?.removeAttribute("disabled"); }
 }
 openPicker(kind) {
 const d = this.s.draft;
@@ -1771,8 +2097,7 @@ items: areas.map((a) => ({ id: a.area_id, label: a.name, icon: "map-pin" })),
 done: (ids) => { d.areas = ids; },
 };
 } else if (kind === "sources") {
-const cls = UNIT_CLASS[d.unit];
-const allowed = DEVICE_CLASS_FOR[cls] || [];
+const allowed = DEVICE_CLASS_FOR[UNIT_CLASS[d.unit]] || [];
 const items = Object.values(hass.states)
 .filter((s) => s.entity_id.startsWith("sensor.") && allowed.includes(s.attributes.device_class) && ["total", "total_increasing"].includes(s.attributes.state_class))
 .map((s) => ({ id: s.entity_id, label: s.attributes.friendly_name || s.entity_id, sub: [this.areaOf(s.entity_id), s.entity_id].filter(Boolean).join("  "), right: `${s.state} ${s.attributes.unit_of_measurement || ""}`, icon: "plug" }))
@@ -1786,7 +2111,7 @@ const items = Object.values(hass.states)
 this.s.dialog = { type: "picker", title: this.t("temperature"), multi: false, items, done: ([id]) => { d.temperature_entity = id; } };
 }
 this._focused = false;
-this.renderLayer();
+this.renderLayer(true);
 }
 }
 if (!customElements.get("hearth-energy-panel")) customElements.define("hearth-energy-panel", HearthEnergyPanel);

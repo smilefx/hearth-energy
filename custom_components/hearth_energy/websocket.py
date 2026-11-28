@@ -46,17 +46,28 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_reading_save,
         ws_reading_delete,
         ws_readings_import,
+        ws_candidates,
     ):
         websocket_api.async_register_command(hass, handler)
 
 
 async def _changed(hass: HomeAssistant, meters_changed: bool = False) -> None:
+    """Recompute in the background so the panel gets its answer at once.
+
+    The subscription pushes the new numbers as soon as they are ready.
+    """
     from . import async_meters_changed  # noqa: PLC0415 - avoid import cycle
 
     entry = _entry(hass)
-    if meters_changed:
-        async_meters_changed(hass, entry)
-    await entry.runtime_data.coordinator.async_refresh()
+    coordinator = entry.runtime_data.coordinator
+
+    async def refresh() -> None:
+        await coordinator.async_refresh()
+        if meters_changed:
+            async_meters_changed(hass, entry)
+
+    coordinator.async_update_listeners()  # push the stored change right away
+    entry.async_create_background_task(hass, refresh(), f"{DOMAIN}_refresh")
 
 
 @websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/data"})
@@ -65,6 +76,17 @@ def ws_data(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg
     payload = _payload(hass)
     payload["is_admin"] = connection.user.is_admin
     connection.send_result(msg["id"], payload)
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/candidates", vol.Required("areas"): [str], vol.Required("unit"): str}
+)
+@callback
+def ws_candidates(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """The counters Hearth Energy would pick for these areas (before excludes)."""
+    entry = _entry(hass)
+    ids = entry.runtime_data.coordinator.area_candidates(msg["areas"], msg["unit"]) if entry else []
+    connection.send_result(msg["id"], {"entities": ids})
 
 
 @websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/subscribe"})

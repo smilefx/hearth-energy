@@ -91,10 +91,11 @@ ps = date(TODAY.year - (1 if TODAY.month < 3 else 0), 3, 1)
 METERS = {
     "strom": {
         "id": "strom", "name": "Strom", "kind": "electricity", "unit": "kWh", "factor": 1, "number": "1ESY1160123456", "provider": "Stadtwerke",
-        "period_start": "2023-03-01", "period_months": 12, "payments_per_period": 12, "payment_day": 15,
+        "period_start": "2023-11-01", "period_months": 12, "payments_per_period": 12, "payment_day": 15,
         "tariffs": [
-            {"id": "t1", "valid_from": "2023-03-01", "unit_price": 0.389, "base_price_year": 142.8, "monthly_payment": 98},
-            {"id": "t2", "valid_from": "2025-01-01", "unit_price": 0.342, "base_price_year": 156.0, "monthly_payment": 92},
+            {"id": "t1", "valid_from": "2023-11-01", "unit_price": 0.389, "base_price_year": 142.8, "monthly_payment": 98},
+            {"id": "t2", "valid_from": "2025-01-01", "unit_price": 0.342, "base_price_year": 156.0, "monthly_payment": 84},
+            {"id": "t5", "valid_from": "2026-04-01", "unit_price": 0.318, "base_price_year": 162.0, "monthly_payment": 76},
         ],
         "sources": list(SOURCES), "areas": [], "exclude": [], "weighting": "profile", "temperature_entity": "", "base_share": 0.2,
         "reading_interval": 30, "statistics": True, "readings": readings(date(2023, 3, 2), TODAY - timedelta(days=9), 30, 41230.0, elec_day),
@@ -147,6 +148,9 @@ def handle(msg: dict):
         if mid not in ORDER:
             ORDER.append(mid)
         return {"meter_id": mid}
+    if t == "candidates":
+        area_of = {"sensor.washer_energy": "keller", "sensor.dryer_energy": "keller", "sensor.fridge_energy": "kueche", "sensor.office_pc_energy": "buero"}
+        return {"entities": sorted(e for e, a in area_of.items() if a in msg["areas"])}
     if t == "meter/delete":
         METERS.pop(msg["meter_id"], None)
         return None

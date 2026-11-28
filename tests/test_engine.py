@@ -151,3 +151,24 @@ def test_degree_days_weighting_puts_more_on_cold_days():
     days = {r["date"]: r["actual"] for r in res["recent"]}
     assert math.isclose(days["2025-01-01"], 20, abs_tol=0.01)
     assert math.isclose(days["2025-01-02"], 10, abs_tol=0.01)
+
+
+def test_payment_change_after_first_month_and_finished_period():
+    tariffs = [
+        {"valid_from": "2025-11-10", "unit_price": 0.3058, "base_price_year": 158.16, "monthly_payment": 14},
+        {"valid_from": "2025-12-10", "unit_price": 0.3058, "base_price_year": 158.16, "monthly_payment": 110},
+    ]
+    readings = [{"id": str(i), "ts": f"{d}T12:00", "value": v} for i, (d, v) in enumerate(
+        [("2025-11-10", 1000), ("2026-02-10", 1900), ("2026-06-10", 2900), ("2026-11-20", 4300)])]
+    res = engine.compute(meter(period_start="2025-11-10", payment_day=24, tariffs=tariffs, readings=readings), date(2026, 11, 28))
+    finished = next(p for p in res["periods"] if p["start"] == "2025-11-10")
+    assert [p["amount"] for p in finished["payments"]] == [14] + [110] * 11
+    assert finished["paid_total"] == 14 + 11 * 110
+    last = res["summary"]["last_period"]
+    assert last and last["start"] == "2025-11-10" and last["paid_total"] == 1224
+
+
+def test_barely_covered_leading_period_is_dropped():
+    readings = [{"id": "a", "ts": "2025-12-20T12:00", "value": 0}, {"id": "b", "ts": "2026-03-01T12:00", "value": 700}]
+    res = engine.compute(meter(period_start="2025-01-06", readings=readings), date(2026, 3, 2))
+    assert res["periods"][0]["start"] == "2026-01-06"

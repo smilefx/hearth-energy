@@ -7,6 +7,7 @@ from datetime import date, datetime, timedelta
 import hashlib
 import json
 import logging
+import re
 from typing import Any
 
 from homeassistant.components.recorder import get_instance
@@ -25,7 +26,9 @@ from .store import EnergyStore
 
 _LOGGER = logging.getLogger(__name__)
 
-SOURCE_DEVICE_CLASSES = {"energy": "energy", "gas": "volume", "water": "volume"}
+SOURCE_DEVICE_CLASSES = {"energy": "energy", "gas": "volume", "water": "volume", "volume": "volume"}
+# Derived sensors a device often exposes next to its real counter; they would count twice.
+DERIVED = re.compile(r"(saved|difference|_diff|returned|export|produc|last|cycle|today|daily|weekly|monthly|yearly|_power_energy|cost|price|letzt|zyklus|heute|gespart|ersparnis)")
 
 
 class HearthEnergyCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
@@ -46,6 +49,7 @@ class HearthEnergyCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         self._stat_hashes: dict[str, str] = {}
         self._unsub_midnight: Callable[[], None] | None = None
         self.resolved_sources: dict[str, list[str]] = {}
+        self._src_cache: dict[tuple[str, str], dict[str, Any]] = {}
 
     @callback
     def async_start(self) -> None:
@@ -64,31 +68,41 @@ class HearthEnergyCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         await self.async_request_refresh()
 
     # ------------------------------------------------------------ sources
-    def resolve_sources(self, meter: dict[str, Any]) -> list[str]:
-        """Linked entities plus matching sensors of linked areas, minus excludes."""
+    def area_candidates(self, areas: list[str], unit: str) -> list[str]:
+        """One counter per device in the given areas (the lifetime total, not derived sensors)."""
+        if not areas:
+            return []
         ent_reg = er.async_get(self.hass)
         dev_reg = dr.async_get(self.hass)
-        wanted = UNIT_CLASS.get(meter.get("unit", ""))
+        wanted = UNIT_CLASS.get(unit or "")
+        wanted_areas = set(areas)
+        per_device: dict[str, list[tuple[int, float, str]]] = {}
+        for entry in ent_reg.entities.values():
+            if entry.domain != "sensor" or entry.disabled_by:
+                continue
+            area = entry.area_id
+            if area is None and entry.device_id and (device := dev_reg.async_get(entry.device_id)):
+                area = device.area_id
+            if area not in wanted_areas:
+                continue
+            state = self.hass.states.get(entry.entity_id)
+            if state is None or SOURCE_DEVICE_CLASSES.get(state.attributes.get("device_class")) != wanted:
+                continue
+            state_class = state.attributes.get("state_class")
+            if state_class not in ("total", "total_increasing") or DERIVED.search(entry.entity_id):
+                continue
+            try:
+                value = float(state.state)
+            except (TypeError, ValueError):
+                value = -1.0
+            rank = 1 if state_class == "total_increasing" else 0
+            per_device.setdefault(entry.device_id or entry.entity_id, []).append((rank, value, entry.entity_id))
+        return sorted(max(items)[2] for items in per_device.values())
+
+    def resolve_sources(self, meter: dict[str, Any]) -> list[str]:
+        """Linked entities plus one counter per device of linked areas, minus excludes."""
         ids: list[str] = [e for e in meter.get("sources", []) if e]
-        areas = set(meter.get("areas", []))
-        if areas:
-            for entry in ent_reg.entities.values():
-                if entry.domain != "sensor" or entry.disabled_by:
-                    continue
-                area = entry.area_id
-                if area is None and entry.device_id and (device := dev_reg.async_get(entry.device_id)):
-                    area = device.area_id
-                if area not in areas:
-                    continue
-                state = self.hass.states.get(entry.entity_id)
-                if state is None:
-                    continue
-                dc = state.attributes.get("device_class")
-                if SOURCE_DEVICE_CLASSES.get(dc) != wanted:
-                    continue
-                if state.attributes.get("state_class") not in ("total", "total_increasing"):
-                    continue
-                ids.append(entry.entity_id)
+        ids += self.area_candidates(meter.get("areas", []), meter.get("unit", ""))
         exclude = set(meter.get("exclude", []))
         seen: list[str] = []
         for entity_id in ids:
@@ -97,24 +111,35 @@ class HearthEnergyCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         return seen
 
     async def _daily_changes(self, entity_ids: list[str], start: datetime, unit: str) -> dict[str, dict[date, float]]:
+        """Daily change per entity, cached: later refreshes only fetch the last two days."""
         if not entity_ids:
             return {}
         unit_class = UNIT_CLASS.get(unit)
         units = {unit_class: unit} if unit_class else None
-        rows = await get_instance(self.hass).async_add_executor_job(
-            statistics_during_period, self.hass, start, None, set(entity_ids), "day", units, {"change"}
-        )
-        out: dict[str, dict[date, float]] = {}
-        for entity_id, items in rows.items():
-            series: dict[date, float] = {}
-            for row in items:
-                change = row.get("change")
-                if change is None or change < 0:
-                    continue
-                day = dt_util.as_local(dt_util.utc_from_timestamp(row["start"])).date()
-                series[day] = series.get(day, 0.0) + float(change)
-            out[entity_id] = series
-        return out
+        first_day = dt_util.as_local(start).date()
+        full, recent = set(), set()
+        for entity_id in entity_ids:
+            cached = self._src_cache.get((entity_id, unit))
+            (recent if cached and cached["first"] <= first_day else full).add(entity_id)
+        fetch_from = dt_util.start_of_local_day(dt_util.now().date() - timedelta(days=2))
+        for ids, since, incremental in ((full, start, False), (recent, fetch_from, True)):
+            if not ids:
+                continue
+            rows = await get_instance(self.hass).async_add_executor_job(
+                statistics_during_period, self.hass, since, None, ids, "day", units, {"change"}
+            )
+            for entity_id in ids:
+                cached = self._src_cache.get((entity_id, unit)) if incremental else None
+                series = dict(cached["series"]) if cached else {}
+                for row in rows.get(entity_id, []):
+                    change = row.get("change")
+                    day = dt_util.as_local(dt_util.utc_from_timestamp(row["start"])).date()
+                    if change is None or change < 0:
+                        series.pop(day, None)
+                        continue
+                    series[day] = float(change)
+                self._src_cache[(entity_id, unit)] = {"first": cached["first"] if cached else first_day, "series": series}
+        return {e: {d: v for d, v in self._src_cache[(e, unit)]["series"].items() if d >= first_day} for e in entity_ids}
 
     async def _daily_temps(self, entity_id: str, start: datetime) -> dict[date, float]:
         if not entity_id:
@@ -179,13 +204,13 @@ class HearthEnergyCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         cons_id, cost_id = self.statistic_ids(meter["id"])
         unit = meter.get("unit", "kWh")
         factor = float(meter.get("factor") or 1)
-        tariffs = meter.get("tariffs") or []
+        tariff = engine.TariffLookup(meter.get("tariffs") or [])
         cons_rows: list[StatisticData] = []
         cost_rows: list[StatisticData] = []
         run = cost = 0.0
         for day, value in daily:
             run += value
-            cost += value * factor * float(engine.tariff_at(tariffs, day).get("unit_price") or 0)
+            cost += value * factor * float(tariff(day).get("unit_price") or 0)
             start = dt_util.as_utc(dt_util.start_of_local_day(day))
             cons_rows.append(StatisticData(start=start, state=run, sum=run))
             cost_rows.append(StatisticData(start=start, state=cost, sum=cost))
