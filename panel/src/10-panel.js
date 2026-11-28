@@ -7,6 +7,8 @@
 const UNIT_CLASS = { kWh: "energy", Wh: "energy", MWh: "energy", "m³": "volume", L: "volume" };
 const DEVICE_CLASS_FOR = { energy: ["energy"], volume: ["gas", "water", "volume"] };
 const HUE = "var(--kc)";
+const SRC_COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)"];
+const srcColor = (i) => SRC_COLORS[i % SRC_COLORS.length];
 /** Months between two payments, same rule as the engine. */
 const paymentStep = (months, n) => (n > 0 && n * 2 <= months && months % n === 0 ? months / n : 1);
 
@@ -154,6 +156,7 @@ class HearthEnergyPanel extends HTMLElement {
     this.s.draft = null;
     this.s.bulk = "";
     this.s.cands = null;
+    this.s.period = null;
     if (view === "new") { this.s.tab = "settings"; this.s.draft = this.newDraft(); }
     else if (tab === "settings") this.s.draft = this.toDraft(this.meter(view));
     this._writeUrl();
@@ -388,16 +391,19 @@ class HearthEnergyPanel extends HTMLElement {
     const prevLbl = prev ? this.fmt.periodLabel(prev) : null;
     const legendMonths = `<div class="legend" style="margin-top:6px"><span class="it"><span class="key" style="background:${HUE}"></span>${esc(curLbl)}</span><span class="it"><span class="key pale" style="background:${HUE}"></span>${esc(this.t("estimated"))}</span>${prevLbl ? `<span class="it"><span class="key" style="background:var(--older)"></span>${esc(prevLbl)}</span>` : ""}</div>`;
     const hasSources = (r.sources || []).length > 0;
-    const legendDaily = `<div class="legend"><span class="it"><span class="key" style="background:${HUE}"></span>${esc(this.t("actual"))}</span><span class="it"><span class="key pale" style="background:${HUE}"></span>${esc(this.t("estimated_days"))}</span></div>`;
+    const legendDaily = hasSources
+      ? `<div class="legend series">${(r.sources || []).map((id, i) => `<span class="it"><span class="key" style="background:${srcColor(i)}"></span>${esc(this.entityName(id))}</span>`).join("")}<span class="it"><span class="key" style="background:var(--rest)"></span>${esc(this.t("unmetered"))}</span><span class="it"><span class="key pale" style="background:var(--text)"></span>${esc(this.t("estimated_days"))}</span></div>`
+      : `<div class="legend"><span class="it"><span class="key" style="background:${HUE}"></span>${esc(this.t("actual"))}</span><span class="it"><span class="key pale" style="background:${HUE}"></span>${esc(this.t("estimated_days"))}</span></div>`;
     return `${warn}${notice}
       <div class="grid row-3-2 stretch">${billCard}${consCard}</div>
       <div class="grid row-2-1 stretch section">
         <section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_cumulative"))}</h2><div class="card-sub">${esc(this.t("ch_cumulative_sub"))}, ${esc(m.unit)}</div></div>${legendCum}</div><div class="chart-slot" data-slot="cumulative"></div></section>
         <section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_periods"))}</h2></div></div>${this.periodList(m, r)}</section>
       </div>
+      ${this.periodDetail(m, r)}
       <section class="card section"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_months"))}</h2>${legendMonths}</div>${metricSeg}</div><div class="chart-slot" data-slot="months"></div></section>
       <div class="grid ${hasSources ? "row-2-1" : ""} stretch section">
-        <section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_daily"))}</h2><div class="card-sub">${esc(m.unit)}</div></div>${legendDaily}</div><div class="chart-slot" data-slot="daily"></div></section>
+        <section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_daily"))}</h2><div class="card-sub">${esc(m.unit)}</div></div>${legendDaily}</div><div class="chart-slot series" data-slot="daily"></div></section>
         ${hasSources ? `<section class="card"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_split"))}</h2><div class="card-sub">${r.split?.start ? `${this.fmt.date(r.split.start)} - ${this.fmt.date(r.split.end)}` : ""}</div></div></div>${this.splitView(m, r)}</section>` : ""}
       </div>
       <section class="card section"><div class="card-head"><div><h2 class="card-title">${esc(this.t("ch_cost"))}</h2><div class="card-sub">${esc(curLbl)}</div></div>
@@ -423,24 +429,97 @@ class HearthEnergyPanel extends HTMLElement {
     const sp = r.split || { total: 0, sources: {}, rest: 0 };
     const total = sp.total || 0;
     if (!total) return `<div class="empty muted">${esc(this.t("no_data"))}</div>`;
-    const items = (r.sources || []).map((id) => ({ name: this.entityName(id), v: sp.sources[id] || 0 }));
-    items.push({ name: this.t("unmetered"), v: sp.rest || 0, rest: true });
+    const items = (r.sources || []).map((id, i) => ({ name: this.entityName(id), v: sp.sources[id] || 0, color: srcColor(i) }));
+    items.push({ name: this.t("unmetered"), v: sp.rest || 0, rest: true, color: "var(--rest)" });
     items.sort((a, b) => b.v - a.v);
     const maxV = Math.max(...items.map((x) => x.v), 1e-9);
-    return `<div class="barlist">${items.map((x, i) => `<div class="it ${i === 0 ? "top" : ""}">
+    return `<div class="barlist series">${items.map((x) => `<div class="it">
         <span class="name ${x.rest ? "muted" : ""}">${esc(x.name)}</span>
         <span class="val num">${this.fmt.auto(x.v)} ${esc(m.unit)}<span class="muted">${this.fmt.pct(x.v / total, false)}</span></span>
-        <span class="bar"><i style="width:${(x.v / maxV) * 100}%"></i></span></div>`).join("")}</div>`;
+        <span class="bar"><i style="width:${(x.v / maxV) * 100}%;background:${x.color}"></i></span></div>`).join("")}</div>`;
   }
 
   periodList(m, r) {
     const rows = r.periods.filter((p) => p.has_data).slice().reverse();
-    return `<div class="plist">${rows.map((p) => `<div class="it">
+    return `<div class="plist">${rows.map((p) => `<button class="it ${this.s.period === p.start ? "sel" : ""}" data-act="period" data-start="${p.start}" ${p.status === "next" ? "disabled" : ""}>
         <div class="l1">${esc(this.fmt.periodLabel(p))}${p.status === "current" ? `<span class="pill kind">${esc(this.t("current"))}</span>` : p.status === "next" ? `<span class="pill">${esc(this.t("forecast"))}</span>` : ""}</div>
         <div class="r1">${p.paid_total ? `<span class="signed ${p.balance >= 0 ? "good" : "bad"}">${this.fmt.moneyHtml(p.balance, { signed: true })}</span>` : this.fmt.moneyHtml(p.cost_total)}</div>
         <div class="l2">${this.fmt.auto(p.consumption)} ${esc(m.unit)}, ${this.fmt.auto(p.avg_daily)} ${esc(this.t("per_day"))}${p.status === "past" && p.coverage < 0.95 ? `, ${this.fmt.pct(p.coverage, false)} ${esc(this.t("coverage").toLowerCase())}` : ""}</div>
         <div class="r2">${esc(this.t("cost"))} ${this.fmt.money(p.cost_total)}</div>
-      </div>`).join("")}</div>`;
+      </button>`).join("")}</div>`;
+  }
+
+  /** The period picked in the list: its figures, payments, sub meters and every day as a line. */
+  periodDetail(m, r) {
+    const p = r.periods.find((x) => x.start === this.s.period);
+    if (!p) return "";
+    const src = Object.keys(p.daily_sources || {});
+    const sums = src.map((id) => ({ id, v: p.daily_sources[id].reduce((a, b) => a + b, 0) }));
+    const actualSum = (p.daily_actual || []).reduce((a, b) => a + b, 0);
+    const restV = Math.max(0, actualSum - sums.reduce((a, b) => a + b.v, 0));
+    const items = [...sums.map((x) => ({ name: this.entityName(x.id), v: x.v, color: srcColor(r.sources.indexOf(x.id)) })), { name: this.t("unmetered"), v: restV, rest: true, color: "var(--rest)" }]
+      .filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
+    const maxV = Math.max(1e-9, ...items.map((x) => x.v));
+    const before = r.periods.find((x) => x.index === p.index - 1 && x.has_data);
+    const fact = (k, v) => `<div><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
+    return `<section class="card section period-detail">
+      <div class="card-head"><div><h2 class="card-title">${esc(this.t("period_h", { period: this.fmt.periodLabel(p) }))}</h2>
+        <div class="card-sub">${this.fmt.date(p.start)} - ${this.fmt.date(p.end)}</div></div>
+        <div class="row">${before ? `<div class="legend"><span class="it"><span class="key line" style="background:${HUE}"></span>${esc(this.fmt.periodLabel(p))}</span><span class="it"><span class="key line" style="background:var(--older)"></span>${esc(this.fmt.periodLabel(before))}</span></div>` : ""}
+        <button class="ibtn" data-act="close-period" aria-label="${esc(this.t("close"))}" title="${esc(this.t("close"))}">${ico("x", 18)}</button></div></div>
+      <div class="pfacts">
+        ${fact(this.t("consumption"), this.qty(p.consumption, m.unit))}
+        ${fact(this.t("avg_day"), this.qty(p.avg_daily, m.unit))}
+        ${fact(this.t("cost"), this.fmt.moneyHtml(p.cost_total))}
+        ${fact(this.t("payments_total"), this.fmt.moneyHtml(p.paid_total))}
+        ${fact(this.t("balance"), p.paid_total ? `<span class="signed ${p.balance >= 0 ? "good" : "bad"}">${this.fmt.moneyHtml(p.balance, { signed: true })}</span>` : "-")}
+        ${fact(this.t("coverage"), this.fmt.pct(p.coverage, false))}
+      </div>
+      <div class="chart-slot" data-slot="period"></div>
+      <div class="grid ${items.length > 1 ? "row-2" : ""} section">
+        <div><div class="subhead"><span>${esc(this.t("payments_list"))}</span></div>
+          <div class="paylist">${p.payments.map((x) => `<div class="it"><span>${this.fmt.date(x.date)}</span><b class="num">${this.fmt.money(x.amount, 2)}</b></div>`).join("") || `<span class="meta">${esc(this.t("none_yet"))}</span>`}</div></div>
+        ${items.length > 1 ? `<div class="series"><div class="subhead"><span>${esc(this.t("ch_split"))}</span></div><div class="barlist">${items.map((x) => `<div class="it">
+          <span class="name ${x.rest ? "muted" : ""}">${esc(x.name)}</span>
+          <span class="val num">${this.fmt.auto(x.v)} ${esc(m.unit)}<span class="muted">${this.fmt.pct(x.v / (actualSum || 1), false)}</span></span>
+          <span class="bar"><i style="width:${(x.v / maxV) * 100}%;background:${x.color}"></i></span></div>`).join("")}</div></div>` : ""}
+      </div>
+    </section>`;
+  }
+
+  chPeriod(m, r, w) {
+    const p = r.periods.find((x) => x.start === this.s.period);
+    if (!p) return "";
+    const before = r.periods.find((x) => x.index === p.index - 1 && x.has_data);
+    const daily = (q) => q.cumulative.map((v, i) => +(v - (i ? q.cumulative[i - 1] : 0)).toFixed(3));
+    const total = daily(p);
+    const act = p.daily_actual || [];
+    // A day backed by readings is solid, a guessed day (no reading around it) dashed.
+    const isActual = (i) => (act[i] || 0) >= total[i] * 0.999 && total[i] > 0;
+    const solid = total.map((v, i) => (isActual(i) || (i > 0 && isActual(i - 1)) ? v : null));
+    const guess = total.map((v, i) => (!isActual(i) || (i > 0 && !isActual(i - 1)) ? v : null));
+    const prev = before ? daily(before) : null;
+    const n = total.length;
+    const series = [];
+    if (prev) series.push({ name: this.fmt.periodLabel(before), color: "var(--older)", thin: true, values: prev.slice(0, n) });
+    if (guess.some((v) => v != null)) series.push({ name: this.t("estimated"), color: HUE, thin: true, dashed: true, values: guess });
+    series.push({ name: this.fmt.periodLabel(p), color: HUE, values: solid });
+    const start = parseIso(p.start);
+    const srcIds = Object.keys(p.daily_sources || {});
+    return lineChart({
+      w, h: 260, n, series, xLabels: this.monthTicks(p.start, n, m.period_months || 12, w),
+      fmtTick: (v) => this.fmt.auto(v),
+      tip: (i) => {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        const rows = [[HUE, this.t(isActual(i) ? "actual" : "estimated"), `${this.fmt.auto(total[i])} ${m.unit}`, isActual(i) ? "" : "est"]];
+        for (const id of srcIds) {
+          const v = p.daily_sources[id][i];
+          if (v > 0) rows.push([srcColor(r.sources.indexOf(id)), this.entityName(id), `${this.fmt.auto(v)} ${m.unit}`]);
+        }
+        if (prev && prev[i] != null) rows.push(["var(--older)", this.t("same_day_before", { period: this.fmt.periodLabel(before) }), `${this.fmt.auto(prev[i])} ${m.unit}`]);
+        return tipHtml(this.fmt.date(isoDate(d), { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }), rows);
+      },
+    });
   }
 
   /* ---------- charts ---------- */
@@ -453,7 +532,7 @@ class HearthEnergyPanel extends HTMLElement {
     CHARTS.clear();
     slots.forEach((slot) => {
       const w = Math.max(280, Math.floor(slot.clientWidth));
-      const fn = { cumulative: this.chCumulative, cost: this.chCost, months: this.chMonths, daily: this.chDaily }[slot.dataset.slot];
+      const fn = { cumulative: this.chCumulative, cost: this.chCost, months: this.chMonths, daily: this.chDaily, period: this.chPeriod }[slot.dataset.slot];
       try { slot.innerHTML = fn ? fn.call(this, m, r, w) : ""; } catch (err) { slot.innerHTML = `<div class="empty muted">${esc(this.t("no_data"))}</div>`; console.error(err); }
     });
     bindCharts(this.shadowRoot, this.q(".tooltip"));
@@ -579,7 +658,16 @@ class HearthEnergyPanel extends HTMLElement {
     const days = r.recent || [];
     const groups = days.map((d) => {
       const est = d.estimated > 0 && d.actual === 0;
-      return { label: this.fmt.date(d.date, { day: "2-digit", month: "2-digit" }), stacks: [{ segments: [{ v: d.actual, color: HUE }, { v: d.estimated, color: HUE, est: true }] }], d, est };
+      const total = d.actual + d.estimated;
+      let segments;
+      if (src.length) {
+        const parts = src.map((id, i) => ({ v: d.sources?.[id] || 0, color: srcColor(i) }));
+        const known = parts.reduce((a, b) => a + b.v, 0);
+        segments = [...parts, { v: Math.max(0, total - known), color: "var(--rest)", est }];
+      } else {
+        segments = [{ v: d.actual, color: HUE }, { v: d.estimated, color: HUE, est: true }];
+      }
+      return { label: this.fmt.date(d.date, { day: "2-digit", month: "2-digit" }), stacks: [{ segments }], d, est };
     });
     const every = Math.ceil(groups.length / Math.max(3, Math.floor(w / 72)));
     return barChart({
@@ -590,11 +678,11 @@ class HearthEnergyPanel extends HTMLElement {
         const total = g.d.actual + g.d.estimated;
         const rows = [[HUE, this.t(g.est ? "estimated" : "actual"), `${this.fmt.auto(total)} ${m.unit}`, g.est ? "est" : ""]];
         let known = 0;
-        for (const id of src) {
+        src.forEach((id, k) => {
           const v = g.d.sources?.[id] || 0;
-          if (v > 0) { rows.push([null, this.entityName(id), `${this.fmt.auto(v)} ${m.unit}`]); known += v; }
-        }
-        if (src.length) rows.push([null, this.t("unmetered"), `${this.fmt.auto(Math.max(0, total - known))} ${m.unit}`]);
+          if (v > 0) { rows.push([srcColor(k), this.entityName(id), `${this.fmt.auto(v)} ${m.unit}`]); known += v; }
+        });
+        if (src.length) rows.push(["var(--rest)", this.t("unmetered"), `${this.fmt.auto(Math.max(0, total - known))} ${m.unit}`, g.est ? "est" : ""]);
         return tipHtml(this.fmt.date(g.d.date, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }), rows);
       },
     });
@@ -1031,6 +1119,15 @@ class HearthEnergyPanel extends HTMLElement {
       case "go": return this.go(el.dataset.view);
       case "tab": return this.go(this.s.view, el.dataset.tab);
       case "metric": this.s.metric = el.dataset.metric; return this.render();
+      case "period": {
+        this.s.period = this.s.period === el.dataset.start ? null : el.dataset.start;
+        const y = window.scrollY;
+        this.render();
+        window.scrollTo(0, y);
+        if (this.s.period) this.q(".period-detail")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      case "close-period": this.s.period = null; return this.render();
       case "read": return this.openReading(el.dataset.id);
       case "edit-reading": {
         const m = this.meter(this.s.view);

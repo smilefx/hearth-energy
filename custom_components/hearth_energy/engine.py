@@ -400,6 +400,8 @@ def compute(
         to_date = {"consumption": 0.0, "cost": 0.0}
         cumulative: list[float] = []
         cost_cumulative: list[float] = []
+        daily_actual: list[float] = []
+        daily_sources: dict[str, list[float]] = {s: [] for s in sources}
         actual_days = 0
         run = run_cost = 0.0
         d = start
@@ -424,6 +426,10 @@ def compute(
             run_cost += day_cost + base
             cumulative.append(_r(run, 2))
             cost_cumulative.append(_r(run_cost, 2))
+            daily_actual.append(_r(a, 3))
+            day_known = known.get(d) if status != "next" else None
+            for src, lst in daily_sources.items():
+                lst.append(_r(day_known.get(src, 0.0), 3) if day_known else 0.0)
             if status != "next":
                 key = f"{d.year:04d}-{d.month:02d}"
                 bucket = months_out.setdefault(key, {"actual": 0.0, "estimated": 0.0, "cost": 0.0, "days": 0})
@@ -470,6 +476,8 @@ def compute(
                 "payments": payments,
                 "cumulative": cumulative,
                 "cost_cumulative": cost_cumulative,
+                "daily_actual": daily_actual if status != "next" else [],
+                "daily_sources": {s: v for s, v in daily_sources.items() if any(v)} if status != "next" else {},
             }
         )
 

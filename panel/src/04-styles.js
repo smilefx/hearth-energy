@@ -44,6 +44,8 @@ const PANEL_CSS = `
   --float:0 12px 36px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35);
 }
 /* Meter types: data hue (--kc), pale tile (--ks), ink on the tile (--ki). */
+.series{--c1:#2a78d6;--c2:#eb6834;--c3:#1baf7a;--c4:#eda100;--c5:#e87ba4;--c6:#008300;--c7:#6250d6}
+:host([dark]) .series{--c1:#3987e5;--c2:#d95926;--c3:#199e70;--c4:#c98500;--c5:#d55181;--c6:#0ca30c;--c7:#9085e9}
 .k-electricity{--kc:#b45309;--ks:#fdf0d5;--ki:#6f3800}
 .k-gas{--kc:#2a8798;--ks:#d9f1f4;--ki:#0e4f5a}
 .k-water{--kc:#1d5fd6;--ks:#dcf1ff;--ki:#0a3a80}
@@ -267,6 +269,17 @@ svg.chart .bandhl{fill:color-mix(in srgb,var(--text) 5%,transparent)}
 .plist{display:flex;flex-direction:column}
 .plist .it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0}
 .plist .it + .it{border-top:1px solid var(--rule)}
+button.it{width:100%;text-align:left;border-radius:var(--r-small);margin:0 -10px;padding:12px 10px;width:calc(100% + 20px);transition:background .15s}
+button.it:hover{background:var(--well)}
+button.it.sel{background:var(--ks)}
+button.it.sel .l2,button.it.sel .r2{color:var(--ki)}
+.plist button.it + button.it{border-top:0}
+.pfacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.pfacts .k{font-size:14px;color:var(--muted)}
+.pfacts .v{font-size:20px;font-weight:600;margin-top:4px;white-space:nowrap}
+.paylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px}
+.paylist .it{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.paylist .it span:first-child{color:var(--muted)}
 .plist .l1{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
 .plist .l2{font-size:13px;color:var(--muted)}
 .plist .r1{font-size:15px;font-weight:600;text-align:right}
@@ -341,6 +354,7 @@ svg.chart .bandhl{fill:color-mix(in srgb,var(--text) 5%,transparent)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media (max-width:1100px){
+  .pfacts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .row-3-2,.row-2-1{grid-template-columns:minmax(0,1fr)}
   .set-row{grid-template-columns:minmax(0,1fr);gap:16px}
 }
@@ -353,6 +367,7 @@ svg.chart .bandhl{fill:color-mix(in srgb,var(--text) 5%,transparent)}
   .title-row{flex-direction:column;align-items:stretch}
   .title-row > .btn{align-self:flex-start}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tabs{gap:18px}
   .card-head{flex-direction:column;gap:10px}
   .card-head > .pill{align-self:flex-start}

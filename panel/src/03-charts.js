@@ -65,7 +65,7 @@ function lineChart({ w, h, n, series, xLabels, fmtTick, tip, markers = [] }) {
   for (const s of series) {
     const last = s.values.length - 1;
     const cut = s.dashFrom != null ? Math.min(s.dashFrom, last) : last;
-    const cls = `ln${s.thin ? " thin" : ""}`;
+    const cls = `ln${s.thin ? " thin" : ""}${s.dashed ? " dash" : ""}`;
     if (s.area) {
       const top = path(s.values, 0, cut, s.step);
       if (top) marks += `<path class="area" d="${top}V${y(0)}H${x(0)}Z" style="fill:${s.color}"/>`;
