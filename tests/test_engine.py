@@ -195,3 +195,18 @@ def test_first_payment_sets_the_rhythm():
     res = engine.compute(m, date(2025, 6, 1))
     cur = next(x for x in res["periods"] if x["status"] == "current")
     assert [x["date"] for x in cur["payments"]] == ["2025-02-15", "2025-04-15", "2025-06-15", "2025-08-15", "2025-10-15", "2025-12-15"]
+
+
+def test_payments_in_chosen_months():
+    tariffs = [
+        {"valid_from": "2025-09-07", "unit_price": 2.1217, "base_price_year": 163.71, "monthly_payment": 55},
+        {"valid_from": "2026-01-01", "unit_price": 2.1217, "base_price_year": 163.71, "monthly_payment": 80},
+    ]
+    m = meter(kind="water", unit="m³", period_start="2024-09-13", payment_day=11, payment_months=[11, 1, 3, 5, 7, 9],
+              payments_per_period=12, tariffs=tariffs,
+              readings=[{"id": "a", "ts": "2025-09-13T12:00", "value": 100}, {"id": "b", "ts": "2026-09-10T12:00", "value": 230}])
+    res = engine.compute(m, date(2026, 11, 28))
+    p = next(x for x in res["periods"] if x["start"] == "2025-09-13")
+    assert [x["date"] for x in p["payments"]] == ["2025-11-11", "2026-01-11", "2026-03-11", "2026-05-11", "2026-07-11", "2026-09-11"]
+    assert p["paid_total"] == 55 + 5 * 80
+    assert res["summary"]["suggested_payment"] is None or res["summary"]["suggested_payment"] >= 0

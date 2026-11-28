@@ -747,6 +747,7 @@ class HearthEnergyPanel extends HTMLElement {
       _calorific: numStr(m.calorific_value ?? (m.kind === "gas" ? 10.5 : ""), 4),
       _z: numStr(m.z_number ?? (m.kind === "gas" ? 0.95 : ""), 4),
       _baseMode: "year",
+      payment_months: this.initialPaymentMonths(m),
       tariffs: (m.tariffs || []).map((t) => ({
         ...t,
         _up: numStr(cent ? t.unit_price * 100 : t.unit_price, 4),
@@ -754,6 +755,13 @@ class HearthEnergyPanel extends HTMLElement {
         _mp: numStr(t.monthly_payment, 2),
       })).sort((a, b) => a.valid_from.localeCompare(b.valid_from)),
     };
+  }
+
+  initialPaymentMonths(m) {
+    if (m.payment_months?.length) return m.payment_months.slice();
+    const cur = this.result(m.id)?.periods?.find((p) => p.status === "current");
+    const months = [...new Set((cur?.payments || []).map((p) => Number(p.date.slice(5, 7))))];
+    return months.length ? months : Array.from({ length: 12 }, (_, i) => i + 1);
   }
 
   draftFactor(d) {
@@ -774,7 +782,8 @@ class HearthEnergyPanel extends HTMLElement {
       z_number: d.kind === "gas" ? n(d._z) || null : null,
       number: d.number || "", provider: d.provider || "",
       period_start: d.period_start, period_months: d.period_months, payments_per_period: d.payments_per_period, payment_day: d.payment_day,
-      first_payment: paymentStep(d.period_months, d.payments_per_period) > 1 ? d.first_payment || null : null,
+      first_payment: null,
+      payment_months: d.payment_months.slice().sort((a, b) => a - b),
       tariffs: d.tariffs.map((t) => ({
         id: t.id, valid_from: t.valid_from, note: t.note || "",
         unit_price: cent ? n(t._up) / 100 : n(t._up),
@@ -833,8 +842,8 @@ class HearthEnergyPanel extends HTMLElement {
 
     const billingPanel = `<div class="fields">${this.dateField("draft.period_start", d.period_start, this.t("period_start"))}
         ${seg("period_months", [[12, "12"], [6, "6"], [3, "3"], [1, "1"]], this.t("period_length"))}</div>
-      <div class="fields">${stepper("payments_per_period", this.t("payments_n"), 0, 24)}${stepper("payment_day", this.t("payment_day"), 1, 28, (v) => `${v}.`)}</div>
-      ${paymentStep(d.period_months, d.payments_per_period) > 1 ? `<div class="fields">${this.dateField("draft.first_payment", d.first_payment, this.t("first_payment"))}</div>` : ""}`;
+      <div class="field"><span class="lbl">${esc(this.t("pay_months"))}</span><div class="monthgrid">${STRINGS[this.lang].months_short.map((l, i) => `<button class="${d.payment_months.includes(i + 1) ? "on" : ""}" data-act="pay-month" data-m="${i + 1}" aria-pressed="${d.payment_months.includes(i + 1)}">${esc(l)}</button>`).join("")}</div></div>
+      <div class="fields">${stepper("payment_day", this.t("payment_day"), 1, 28, (v) => `${v}.`)}</div>`;
 
     const tariffsPanel = `<div class="row between"><span class="lbl">${esc(this.t("base_price"))}</span>
         <div class="seg">${["year", "month"].map((k) => `<button class="${d._baseMode === k ? "sel" : ""}" data-act="basemode" data-mode="${k}">${esc(this.t(k === "year" ? "per_year" : "per_month"))}</button>`).join("")}</div></div>
@@ -869,9 +878,7 @@ class HearthEnergyPanel extends HTMLElement {
 
     const curT = d.tariffs.slice().sort((a, b) => a.valid_from.localeCompare(b.valid_from)).filter((t) => t.valid_from <= isoDate(new Date())).pop() || d.tariffs[0];
     const descMeter = [this.kindLabel(d.kind), d.unit, d.provider].filter(Boolean).join(", ");
-    const step = paymentStep(d.period_months, d.payments_per_period);
-    const payDay = d.first_payment && step > 1 ? Number(d.first_payment.slice(8, 10)) : d.payment_day;
-    const descBilling = `${this.fmt.date(d.period_start)}, ${this.t("months_n", { n: d.period_months })}. ${this.t("schedule", { n: d.payments_per_period, rhythm: step > 1 ? this.t("every_n_months", { n: step }) : this.t("monthly"), day: payDay })}`;
+    const descBilling = `${this.fmt.date(d.period_start)}, ${this.t("months_n", { n: d.period_months })}. ${this.t("schedule_months", { n: d.payment_months.length * d.period_months / 12, day: d.payment_day })}`;
     const descTariff = curT ? `${curT._up || 0} ${priceSuffix}, ${this.t("payment")} ${curT._mp || 0} ${cur}` : "";
     const nSources = d.sources.length + viaAreas.filter((id) => !excl.has(id)).length;
     const descSources = `${nSources} ${this.t("entities")}${d.areas.length ? `, ${d.areas.length} ${this.t("areas")}` : ""}`;
@@ -1223,6 +1230,12 @@ class HearthEnergyPanel extends HTMLElement {
           }
           d._baseMode = mode;
         }
+        return this.rerenderDraft();
+      }
+      case "pay-month": {
+        const mo = Number(el.dataset.m);
+        d.payment_months = d.payment_months.includes(mo) ? d.payment_months.filter((x) => x !== mo) : [...d.payment_months, mo];
+        d.payments_per_period = Math.max(0, Math.round((d.payment_months.length * d.period_months) / 12));
         return this.rerenderDraft();
       }
       case "add-tariff": {

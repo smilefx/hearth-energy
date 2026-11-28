@@ -277,6 +277,10 @@ button.it.sel .l2,button.it.sel .r2{color:var(--ki)}
 .pfacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:20px}
 .pfacts .k{font-size:14px;color:var(--muted)}
 .pfacts .v{font-size:20px;font-weight:600;margin-top:4px;white-space:nowrap}
+.monthgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.monthgrid button{height:40px;border-radius:var(--r-small);background:var(--field);box-shadow:inset 0 0 0 1px var(--border);font-size:14px;font-weight:500;color:var(--muted);transition:background .15s,color .15s}
+.monthgrid button:hover{color:var(--text);background:var(--field-hover)}
+.monthgrid button.on{background:var(--text);color:var(--surface);box-shadow:none}
 .paylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px}
 .paylist .it{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule)}
 .paylist .it span:first-child{color:var(--muted)}

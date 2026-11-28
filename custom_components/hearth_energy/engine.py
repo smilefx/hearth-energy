@@ -136,6 +136,25 @@ def payment_dates(first: date, step: int, start: date, end: date, limit: int) ->
     return out
 
 
+def payment_dates_in_months(months: list[int], day: int, start: date, end: date) -> list[date]:
+    """Payments on `day` of each chosen calendar month inside [start, end)."""
+    wanted = {int(m) for m in months}
+    out: list[date] = []
+    first = date(start.year, start.month, 1)
+    i = 0
+    while True:
+        m0 = add_months(first, i)
+        i += 1
+        if m0 >= end:
+            break
+        if m0.month not in wanted:
+            continue
+        d = date(m0.year, m0.month, min(day, days_in_month(m0.year, m0.month)))
+        if start <= d < end:
+            out.append(d)
+    return out
+
+
 def tariff_at(tariffs: list[dict[str, Any]], day: date) -> dict[str, Any]:
     """Tariff valid on `day` (latest valid_from <= day, else the earliest one)."""
     if not tariffs:
@@ -272,6 +291,9 @@ def compute(
     payments_n = int(_num(meter.get("payments_per_period"), months))
     payment_day = int(_num(meter.get("payment_day"), 1)) or 1
     pay_step = payment_step(months, payments_n)
+    pay_months = [int(m) for m in (meter.get("payment_months") or []) if 1 <= int(m) <= 12]
+    if pay_months:
+        payments_n = len(pay_months) * months // 12 or len(pay_months)
     # One known payment fixes the rhythm: the first one given, else the payment
     # day in the first month of the anchor period.
     pay_anchor = parse_date(meter["first_payment"]) if meter.get("first_payment") else add_months(anchor, 0, payment_day)
@@ -441,7 +463,12 @@ def compute(
 
         payments = []
         paid_total = paid_to_date = 0.0
-        for pay_date in payment_dates(pay_anchor, pay_step, start, end, payments_n):
+        pay_list = (
+            payment_dates_in_months(pay_months, payment_day, start, end)
+            if pay_months
+            else payment_dates(pay_anchor, pay_step, start, end, payments_n)
+        )
+        for pay_date in pay_list:
             amount = _num(tariff(pay_date).get("monthly_payment"))
             payments.append({"date": pay_date.isoformat(), "amount": _r(amount, 2), "done": pay_date <= today})
             paid_total += amount
